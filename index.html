@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rencana Perjalanan Keluarga ke Jepang (1–9 Maret 2027)</title>
+  <meta name="description" content="Panduan perjalanan harian dan daftar pilihan aktivitas serta restoran keluarga untuk liburan ke Jepang, 1–9 Maret 2027." />
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-picked: #f2f6f3;
+      --surface-soft: #f2eee6;
+      --ink: #1c1b19;
+      --ink-muted: #5d5a53;
+      --line: #ded7cb;
+      --line-soft: #ebe5db;
+      --accent: #214e3e;
+      --accent-hover: #183b2f;
+      --accent-ink: #ffffff;
+      --link: #1f4f78;
+      --ok: #1f6b48;
+      --warn: #9a5b13;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    @media (min-width: 640px) {
+      .shell {
+        padding: 40px 32px 88px;
+      }
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      padding-bottom: 24px;
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sep {
+      color: var(--line);
+      user-select: none;
+    }
+
+    .text-toggle {
+      padding-bottom: 2px;
+      color: var(--ink-muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .text-toggle:hover {
+      color: var(--ink);
+    }
+
+    .text-toggle.is-active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    .size-btn {
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: var(--ink-muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .size-btn:hover {
+      color: var(--ink);
+    }
+
+    .size-btn.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .masthead-copy {
+      max-width: 650px;
+    }
+
+    .page-title {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      .page-title {
+        font-size: 38px;
+      }
+    }
+
+    .page-lead {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    /* Sticky Voter + Day Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+    }
+
+    .nav-row-primary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .voter-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voter-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .voter-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .voter-btn {
+      min-height: 40px;
+      padding: 6px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .voter-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .voter-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .view-tab {
+      padding: 4px 0 6px;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .view-tab:hover {
+      color: var(--ink);
+    }
+
+    .view-tab.is-active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    .sync-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .sync-cluster.is-hidden {
+      display: none;
+    }
+
+    .sync-status.is-ok { color: var(--ok); }
+    .sync-status.is-warn { color: var(--warn); }
+
+    .refresh-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--link);
+    }
+
+    .refresh-link:hover {
+      text-decoration: underline;
+    }
+
+    .day-strip {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--line-soft);
+      scrollbar-width: none;
+    }
+
+    .day-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-strip.is-hidden {
+      display: none;
+    }
+
+    .day-chip {
+      padding: 2px 0 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      flex-shrink: 0;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .day-chip:hover {
+      color: var(--ink);
+    }
+
+    .day-chip.is-active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    /* Day Chapter Sections */
+    .day-chapter {
+      padding: 36px 0 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .day-chapter:first-child {
+      padding-top: 28px;
+    }
+
+    .day-chapter:last-child {
+      border-bottom: none;
+    }
+
+    .chapter-intro {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .chapter-intro {
+        grid-template-columns: 240px 1fr;
+        gap: 28px;
+      }
+    }
+
+    .chapter-date {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .chapter-status {
+      margin: 0;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .chapter-dest {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .chapter-plan {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .inline-jump-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--link);
+      text-align: left;
+    }
+
+    .inline-jump-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Poll Blocks & Horizontal Ballot Rows */
+    .poll-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .poll-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .poll-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .poll-note {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .poll-hint {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .ballot-list {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .ballot-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 18px;
+      border-top: 1px solid var(--line-soft);
+      transition: background 0.15s ease;
+    }
+
+    .ballot-row:first-child {
+      border-top: none;
+    }
+
+    .ballot-row.is-picked {
+      background: var(--surface-picked);
+    }
+
+    @media (min-width: 640px) {
+      .ballot-row {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px 22px;
+      }
+    }
+
+    .thumb-wrap {
+      width: 100%;
+      height: 185px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .thumb-wrap {
+        width: 160px;
+        height: 112px;
+      }
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .thumb-fallback span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .row-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-kicker {
+      margin: 0 0 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .row-title {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .row-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .row-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .row-action {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .row-action {
+        width: 176px;
+        flex-direction: column;
+        align-items: flex-end;
+        padding-top: 0;
+      }
+    }
+
+    .vote-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .vote-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .vote-btn.is-picked {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .vote-btn.is-picked:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .tally-line {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .tally-line strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .tally-line {
+        text-align: right;
+      }
+    }
+
+    /* Day Footer Pager (shown when viewing a single day) */
+    .day-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .pager-btn {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .pager-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .pager-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Summary View */
+    .summary-section {
+      padding: 28px 0 40px;
+    }
+
+    .summary-head {
+      margin-bottom: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 18px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .summary-row:first-child {
+      border-top: none;
+    }
+
+    @media (min-width: 680px) {
+      .summary-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 18px 22px;
+      }
+    }
+
+    .summary-left {
+      flex: 0 0 38%;
+      min-width: 0;
+    }
+
+    .summary-day {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .summary-poll {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .summary-mid {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .summary-leader {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .summary-leader .leader-name {
+      font-family: var(--serif);
+    }
+
+    .summary-leader .leader-who {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .summary-right {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .status-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .status-text.is-lead { color: var(--ok); }
+    .status-text.is-tie { color: var(--warn); }
+
+    .edit-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--link);
+    }
+
+    .edit-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Large Text Mode (A+) for effortless parent readability */
+    .large-ui .page-title { font-size: 38px; line-height: 1.2; }
+    .large-ui .page-lead { font-size: 19px; line-height: 1.65; }
+    .large-ui .kicker { font-size: 13.5px; }
+    .large-ui .chapter-date { font-size: 16px; }
+    .large-ui .chapter-status { font-size: 15px; }
+    .large-ui .chapter-dest { font-size: 28px; }
+    .large-ui .chapter-plan { font-size: 18px; line-height: 1.7; }
+    .large-ui .poll-title { font-size: 23px; }
+    .large-ui .poll-note { font-size: 15.5px; }
+    .large-ui .row-kicker { font-size: 13px; }
+    .large-ui .row-title { font-size: 22px; }
+    .large-ui .row-desc { font-size: 17.5px; line-height: 1.7; }
+    .large-ui .row-links { font-size: 15px; }
+    .large-ui .vote-btn { font-size: 16px; min-height: 52px; }
+    .large-ui .voter-btn { font-size: 16px; min-height: 44px; }
+    .large-ui .day-chip { font-size: 15px; }
+    .large-ui .tally-line { font-size: 14px; }
+    .large-ui .summary-poll,
+    .large-ui .summary-leader { font-size: 17.5px; }
+
+    .icon-svg {
+      display: inline-block;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="shell">
+    <!-- Editorial Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <p id="hdr-kicker" class="kicker">1 – 9 Maret 2027 · Tokyo, Gunung Fuji &amp; GALA Yuzawa</p>
+
+        <div class="utility-controls">
+          <div class="control-group" role="group" aria-label="Pilihan bahasa">
+            <button type="button" id="lang-id-btn" class="text-toggle">Indonesia</button>
+            <span class="sep" aria-hidden="true">/</span>
+            <button type="button" id="lang-en-btn" class="text-toggle">English</button>
+          </div>
+
+          <span class="sep" aria-hidden="true">|</span>
+
+          <div class="control-group" role="group" aria-label="Ukuran teks">
+            <span id="font-label" style="color: var(--ink-muted);">Ukuran teks:</span>
+            <button type="button" id="font-normal-btn" class="size-btn">A</button>
+            <button type="button" id="font-large-btn" class="size-btn">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="masthead-copy">
+        <h1 id="hdr-title" class="page-title">Rencana Perjalanan Keluarga ke Jepang</h1>
+        <p id="hdr-lead" class="page-lead">
+          Pilih tujuan wisata dan tempat makan hangat yang paling disukai untuk setiap hari perjalanan kita — boleh memilih lebih dari satu di tiap bagian.
+        </p>
+      </div>
+    </header>
+
+    <!-- Single Slim Sticky Navigation Bar -->
+    <nav class="sticky-nav" aria-label="Navigasi pemilih dan hari">
+      <div class="nav-row-primary">
+        <div class="voter-wrap">
+          <span id="who-label" class="voter-label">Memilih sebagai:</span>
+          <div id="voter-buttons" class="voter-tabs" role="tablist" aria-label="Pilih nama pemilih">
+            <button type="button" id="voter-btn-mom" data-voter="mom" class="voter-btn">Ibu</button>
+            <button type="button" id="voter-btn-dad" data-voter="dad" class="voter-btn">Ayah</button>
+            <button type="button" id="voter-btn-me" data-voter="me" class="voter-btn">Saya</button>
+          </div>
+        </div>
+
+        <div class="nav-right">
+          <div id="sync-cluster" class="sync-cluster is-hidden">
+            <span id="sync-status" class="sync-status"></span>
+            <button type="button" id="refresh-btn" class="refresh-link">Perbarui</button>
+          </div>
+          <button type="button" id="view-daily-btn" class="view-tab">Jadwal Harian</button>
+          <button type="button" id="view-summary-btn" class="view-tab">Ringkasan Pilihan (0/17)</button>
+        </div>
+      </div>
+
+      <div id="day-filter-bar" class="day-strip"></div>
+    </nav>
+
+    <!-- Main Dynamic Content -->
+    <main id="main-content"></main>
+  </div>
+
+  <script>
+    (function () {
+      // Connected Google Apps Script Web App URL (syncs votes live to Google Sheet without Gmail login)
+      const CONFIGURED_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDPB8kEDHBWK8dgbErc_NGLehofHvWdXY6b-hM_ACqOZHnyYbIdHHerLsGhmdR3TiV/exec";
+      const SHEET_PASSKEY = "japan2027";
+      const STORAGE_KEY = "japan_2027_family_vote_live_v1";
+
+      const params = new URLSearchParams(window.location.search);
+      const paramApi = (params.get("api") || "").trim();
+      const APPS_SCRIPT_URL = CONFIGURED_APPS_SCRIPT_URL || (paramApi.startsWith("https://script.google.com/") ? paramApi : "");
+
+      const DATA = {"days":[{"id":"trip_style","chip":{"id":"Gaya Trip","en":"Trip Style"},"day":{"id":"Pilihan Utama · Hari 4 & 5","en":"Main Decision · Days 4 & 5"},"dest":{"id":"Gaya Wisata Salju & Gunung Fuji","en":"Snow & Mt. Fuji Trip Style"},"plan":{"id":"Tentukan gaya perjalanan untuk Hari 4 (Salju) dan Hari 5 (Gunung Fuji): berangkat pulang-pergi naik kereta cepat dari Tokyo tanpa beres koper, atau menginap di Pegunungan Alpen / tepi Danau Kawaguchiko.","en":"Decide how we do Days 4 (Snow) and 5 (Mt. Fuji): comfortable bullet-train day trips from Tokyo with zero repacking, or an overnight stay in the Alps or beside Lake Kawaguchiko."},"fixed":false},{"id":"d1","chip":{"id":"1 Mar","en":"Mar 1"},"day":{"id":"Hari 1 · Senin, 1 Maret","en":"Day 1 · Monday, March 1"},"dest":{"id":"Tiba Haneda T3 (06:20) → Istirahat & Ginza","en":"Arrive Haneda T3 (6:20 AM) → Rest & Ginza"},"plan":{"id":"Titip koper di hotel, istirahat santai sehabis penerbangan malam & jalan sore ringan di sekitar Ginza.","en":"Drop luggage at hotel, rest after overnight flight & take a relaxed afternoon walk around Ginza."},"fixed":true},{"id":"d2","chip":{"id":"2 Mar","en":"Mar 2"},"day":{"id":"Hari 2 · Selasa, 2 Maret","en":"Day 2 · Tuesday, March 2"},"dest":{"id":"Tsukiji, Ueno/Plum, Akihabara & Asakusa","en":"Tsukiji, Ueno/Yushima, Akihabara & Asakusa"},"plan":{"id":"Pagi jajanan matang Pasar Tsukiji, siang Taman Plum Yushima + jalan santai Ueno & Akihabara, sore Kuil Senso-ji Asakusa.","en":"Morning cooked snacks at Tsukiji Market, midday Yushima plum blossoms + Ueno & Akihabara stroll, then Asakusa Senso-ji Temple."},"fixed":true},{"id":"d3","chip":{"id":"3 Mar","en":"Mar 3"},"day":{"id":"Hari 3 · Rabu, 3 Maret","en":"Day 3 · Wednesday, March 3"},"dest":{"id":"Kereta Pesisir Sakura Awal Kawazu","en":"Kawazu Early Cherry Blossoms Train"},"plan":{"id":"Naik kereta pemandangan pesisir dari Tokyo menikmati deretan sakura mekar awal di tepi Sungai Kawazu (tujuan di Pilihan 1B).","en":"Scenic coastal train from Tokyo to stroll under early-blooming pink Kawazu cherry blossoms along the river (train style in Poll 1B)."},"fixed":false},{"id":"d4","chip":{"id":"4 Mar","en":"Mar 4"},"day":{"id":"Hari 4 · Kamis, 4 Maret","en":"Day 4 · Thursday, March 4"},"dest":{"id":"Wisata Salju: GALA Yuzawa (atau Alpen)","en":"Snow Experience: GALA Yuzawa (or Alps)"},"plan":{"id":"Kereta cepat 71 mnt dari Stasiun Tokyo / Ueno langsung ke salju GALA Yuzawa (atau wisata 2 hari Alpen Nagano/Hakuba di 1A), malamnya hotpot hangat di Ginza.","en":"71-min bullet train from Tokyo / Ueno Station straight to GALA Yuzawa snow resort & gondola — or 2-day Nagano/Hakuba Alps trip (Poll 1A), evening hotpot in Ginza."},"fixed":false},{"id":"d5","chip":{"id":"5 Mar","en":"Mar 5"},"day":{"id":"Hari 5 · Jumat, 5 Maret","en":"Day 5 · Friday, March 5"},"dest":{"id":"Gunung Fuji & Danau Kawaguchiko","en":"Mt. Fuji & Lake Kawaguchiko"},"plan":{"id":"Hari khusus wisata pemandangan Gunung Fuji & tepi Danau Kawaguchiko! Bisa pulang-pergi dari Tokyo atau menginap 1 malam tepi danau (Pilihan 1A).","en":"Dedicated sightseeing day at Mt. Fuji & Lake Kawaguchiko! Either a comfortable day trip from Tokyo or 1 lakeside overnight (Poll 1A)."},"fixed":false},{"id":"d6","chip":{"id":"6 Mar","en":"Mar 6"},"day":{"id":"Hari 6 · Sabtu, 6 Maret","en":"Day 6 · Saturday, March 6"},"dest":{"id":"Meiji Jingu, Shinjuku & Ginza Bebas Mobil","en":"Meiji Jingu, Shinjuku & Car-Free Ginza"},"plan":{"id":"Pagi hutan Kuil Meiji Jingu & makan siang Omotesando/Shinjuku, lanjut sore di Ginza Pedestrian Paradise (jalan raya bebas mobil khusus Sabtu — Uniqlo 12 Lt, Mitsukoshi, Ginza Six).","en":"Morning Meiji Jingu forest walk & Omotesando/Shinjuku lunch, then Saturday afternoon car-free Ginza Pedestrian Boulevard (Uniqlo 12F, Mitsukoshi, Ginza Six)."},"fixed":true},{"id":"d7","chip":{"id":"7 Mar","en":"Mar 7"},"day":{"id":"Hari 7 · Minggu, 7 Maret","en":"Day 7 · Sunday, March 7"},"dest":{"id":"Kota Tua Kamakura & Pecinan Yokohama","en":"Historic Kamakura & Yokohama Chinatown"},"plan":{"id":"Wisata Patung Buddha Besar Kamakura & Komachi-dori siang hari, lalu mampir makan malam hangat di Yokohama Chinatown saat perjalanan kembali.","en":"See Kamakura's Great Buddha & Komachi-dori at midday, then stop at Yokohama Chinatown for warm comfort food on the way back to Tokyo."},"fixed":true},{"id":"d8","chip":{"id":"8 Mar","en":"Mar 8"},"day":{"id":"Hari 8 · Senin, 8 Maret","en":"Day 8 · Monday, March 8"},"dest":{"id":"Hari Pilihan Keluarga (Senin Lebih Lengang)","en":"Family Choice Day (Lower Monday Crowds)"},"plan":{"id":"Siang hari sesuai pemenang Pilihan 1D (Kota Tua Kawagoe + Ginza/Akihabara, DisneySea, Disneyland, atau Outlet Gotemba Fuji), malam makan bersama.","en":"Daytime activity chosen in Poll 1D (Kawagoe Old Town + Ginza/Akihabara, DisneySea, Disneyland, or Gotemba Fuji views), then farewell dinner."},"fixed":false},{"id":"d9","chip":{"id":"9 Mar","en":"Mar 9"},"day":{"id":"Hari 9 · Selasa, 9 Maret","en":"Day 9 · Tuesday, March 9"},"dest":{"id":"teamLab Borderless & Pulang Malam","en":"teamLab Borderless & Evening Flight"},"plan":{"id":"Pagi–siang di museum seni digital teamLab (Azabudai Hills), makan santai, lalu ke Bandara Haneda T3 untuk penerbangan pukul 22:55.","en":"Morning/midday digital art museum at Azabudai Hills, relaxed lunch & pre-flight dinner before heading to Haneda T3 for the 10:55 PM flight."},"fixed":true}],"polls":[{"id":"route_base_snow","dayId":"trip_style","kind":"activity","title":{"id":"Gaya Perjalanan Salju & Gunung Fuji","en":"Snow & Mt. Fuji Trip Style"},"note":{"id":"Menentukan apakah Hari 4–5 berangkat pulang-pergi dari Tokyo atau menginap","en":"Shapes how we travel on Days 4–5"},"shortTitle":{"id":"Gaya Wisata Salju & Gunung Fuji","en":"Snow & Mt. Fuji Trip Style"},"options":[{"id":"act_base_0","tab":"1_Activities_Vote","row":6,"name":{"id":"Gaya Perjalanan Harian: Basis Tokyo + Trip Setengah Hari Salju GALA Yuzawa","en":"Day-Trip Style: Tokyo Base + GALA Yuzawa Half-Day Snow Bullet Train"},"area":{"id":"Tokyo · GALA Yuzawa","en":"Tokyo · GALA Yuzawa"},"style":{"id":"Santai, Tanpa Beres Koper","en":"Relaxed, Zero Repacking"},"desc":{"id":"Tidak perlu repot beres-beres koper! Tokyo terasa sejuk 11°C–14°C, lalu naik kereta cepat Shinkansen 71 mnt dari Stasiun Tokyo / Ueno langsung tiba di salju (1°C–5°C siang, sepatu salju tersedia di lokasi).","en":"Zero mid-trip luggage packing! Mild 11°C–14°C in Tokyo, plus a 71-min heated bullet train from Tokyo or Ueno Station straight to snow (1°C–5°C midday, snow boots available on site)."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Series-E4_Sprinkler.jpg/330px-Series-E4_Sprinkler.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=GALA%20Yuzawa%20Snow%20Resort","infoUrl":"https://www.google.com/search?tbm=isch&q=GALA+Yuzawa+snow+shinkansen"},{"id":"act_base_1","tab":"1_Activities_Vote","row":7,"name":{"id":"Wisata Menginap Alpen: 2 Hari Jelajah Nagano & Puncak Salju Hakuba","en":"Overnight Alps Trip: 2-Day Nagano & Hakuba Snow Mountains Excursion"},"area":{"id":"Nagano & Hakuba","en":"Nagano & Hakuba"},"style":{"id":"Pemandangan Puncak Alpen","en":"Big Alps Peaks"},"desc":{"id":"Nikmati 2 hari di daerah utara: naik kereta gantung ke dek kafe Hakuba Mountain Harbor (menghadap gunung salju 3.000 m) + Kuil Zenko-ji + Kastil Matsumoto.","en":"Spend 2 days up north exploring Zenko-ji Temple, Matsumoto Castle, and the gondola ride to Hakuba Mountain Harbor (The City Bakery deck facing 3,000 m Alps)."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Hakuba_Happo-one_Winter_Resort.JPG/330px-Hakuba_Happo-one_Winter_Resort.JPG","mapUrl":"https://www.google.com/maps/search/?api=1&query=Hakuba%20Mountain%20Harbor","infoUrl":"https://www.google.com/search?tbm=isch&q=Hakuba+Mountain+Harbor+winter"},{"id":"act_base_2","tab":"1_Activities_Vote","row":8,"name":{"id":"Menginap Tepi Danau: 1 Malam di Danau Kawaguchiko (Sunrise Gunung Fuji)","en":"Lakeside Overnight: 1 Night by Lake Kawaguchiko for Sunrise Mt. Fuji"},"area":{"id":"Danau Kawaguchiko","en":"Lake Kawaguchiko"},"style":{"id":"Pemandangan Matahari Terbit Fuji","en":"Sunrise Mt. Fuji Views"},"desc":{"id":"Bangun pagi di tepi danau yang tenang melihat Gunung Fuji jernih langsung dari jendela kamar yang hangat.","en":"Wake up by the quiet lake to crisp early-morning Mt. Fuji views right from your window."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Mount_Fuji_from_Lake_Kawaguchi_%282015-10-26%29.jpg/330px-Mount_Fuji_from_Lake_Kawaguchi_%282015-10-26%29.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Lake%20Kawaguchi%20Yamanashi","infoUrl":"https://www.google.com/search?tbm=isch&q=Lake+Kawaguchiko+Mount+Fuji+hotel+view"}]},{"id":"food_day1_dinner","dayId":"d1","kind":"food","title":{"id":"Makan Malam Pertama di Ginza","en":"First-Night Welcome Dinner in Ginza"},"shortTitle":{"id":"Hari 1 (Sen, 1 Mar) Makan Malam Selamat Datang","en":"Day 1 (Mon Mar 1) Welcome Dinner"},"options":[{"id":"d1_bairin","tab":"2_Restaurants_Vote","row":6,"name":{"id":"Ginza Bairin","en":"Ginza Bairin"},"area":{"id":"Ginza","en":"Ginza"},"style":{"id":"Katsu Babi Kurobuta Renyah Klasik (sejak 1927)","en":"Heritage Kurobuta Tonkatsu (1927)"},"desc":{"id":"Katsu babi hitam yang renyah di luar & empuk di dalam, plus katsudon hangat di restoran legendaris Ginza.","en":"Tender crispy black-pork cutlets & katsudon at one of Ginza's classic tonkatsu houses."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/%22Amai-Yuwaku%22_Special_Loin_Pork_Cutlet1.jpg/330px-%22Amai-Yuwaku%22_Special_Loin_Pork_Cutlet1.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Ginza%20Bairin%20Main%20Store","infoUrl":"https://www.google.com/search?tbm=isch&q=Ginza+Bairin+tonkatsu"},{"id":"d1_tsunahachi","tab":"2_Restaurants_Vote","row":7,"name":{"id":"Tempura Shinjuku Tsunahachi — Mal Ginza Mitsukoshi Lt. 9","en":"Tempura Shinjuku Tsunahachi — Ginza Mitsukoshi 9F"},"area":{"id":"Ginza Mitsukoshi Lt. 9","en":"Ginza Mitsukoshi 9F"},"style":{"id":"Paket Tempura Udang & Sayur Renyah","en":"Crisp Edo Tempura Set"},"desc":{"id":"Akses lift mudah di dalam gedung hangat ber-AC; udang & sayuran musiman digoreng segar.","en":"Elevator access inside heated Mitsukoshi; freshly fried prawn & seasonal vegetable tempura."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Tempura_shrimp_and_vegetables_-_Massachusetts.jpg/330px-Tempura_shrimp_and_vegetables_-_Massachusetts.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tsunahachi%20Ginza%20Mitsukoshi","infoUrl":"https://www.google.com/search?tbm=isch&q=Tsunahachi+Ginza+Mitsukoshi+tempura"},{"id":"d1_suju","tab":"2_Restaurants_Vote","row":8,"name":{"id":"Suju Dining — Gedung Shin-Marunouchi (Stasiun Tokyo)","en":"Suju Dining — Shin-Marunouchi Bldg"},"area":{"id":"Stasiun Tokyo","en":"Tokyo Station"},"style":{"id":"Set Ikan Bakar Miso & Nasi Panci Tembaga","en":"Miso-Grilled Fish & Copper-Pot Rice"},"desc":{"id":"Hidangan rumahan Jepang serba matang (ikan bakar miso, tahu, sup) dengan pemandangan Stasiun Tokyo.","en":"Comforting cooked Japanese set meals overlooking Tokyo Station."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Food_sample_of_a_Kanazawa_set_meal_with_grilled_fish%2C_March_2026.jpg/330px-Food_sample_of_a_Kanazawa_set_meal_with_grilled_fish%2C_March_2026.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Suju%20Dining%20Shin-Marunouchi%20Building","infoUrl":"https://www.google.com/search?tbm=isch&q=Suju+Dining+Shin-Marunouchi"}]},{"id":"food_day2_morning","dayId":"d2","kind":"food","title":{"id":"Jajanan Pagi di Pasar Tsukiji","en":"Morning Street Bites at Tsukiji Market"},"shortTitle":{"id":"Hari 2 (Sel, 2 Mar) Jajanan Matang Tsukiji","en":"Day 2 (Tue Mar 2) Tsukiji Cooked Bites"},"options":[{"id":"d2_yamacho","tab":"2_Restaurants_Vote","row":11,"name":{"id":"Tsukiji Yamacho","en":"Tsukiji Yamacho"},"area":{"id":"Pasar Luar Tsukiji","en":"Tsukiji Outer Market"},"style":{"id":"Telur Dadar Gulung Manis-Gurih Hangat","en":"Hot Tamagoyaki Skewer"},"desc":{"id":"Telur dadar gulung khas Jepang yang baru matang, lembut, gurih-manis & panas di tusuk sate.","en":"Piping-hot, lightly sweet dashi-rolled Japanese omelet on a stick."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_%2839394233682%29.jpg/330px-%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_%2839394233682%29.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tsukiji%20Yamacho","infoUrl":"https://www.google.com/search?tbm=isch&q=Tsukiji+Yamacho+tamagoyaki"},{"id":"d2_ihachi","tab":"2_Restaurants_Vote","row":12,"name":{"id":"Tsukiji Ihachi / Kurogin","en":"Tsukiji Ihachi / Kurogin"},"area":{"id":"Pasar Luar Tsukiji","en":"Tsukiji Outer Market"},"style":{"id":"Sate Daging Wagyu A5 & Kerang Panggang Mentega","en":"Seared A5 Wagyu & Grilled Scallops"},"desc":{"id":"Sate daging sapi Wagyu A5 panggang api langsung dan kerang simping Hokkaido bakar mentega.","en":"Torch-seared Wagyu skewers and butter-grilled Hokkaido scallops."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Tajimagyu2.jpg/330px-Tajimagyu2.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tsukiji%20Outer%20Market","infoUrl":"https://www.google.com/search?tbm=isch&q=Tsukiji+Wagyu+skewer+butter+scallop"},{"id":"d2_kitsuneya","tab":"2_Restaurants_Vote","row":13,"name":{"id":"Kitsuneya","en":"Kitsuneya"},"area":{"id":"Pasar Luar Tsukiji","en":"Tsukiji Outer Market"},"style":{"id":"Nasi Mangkuk Daging Sapi Masak Miso Empuk","en":"Miso-Simmered Beef Rice Bowl"},"desc":{"id":"Semangkuk nasi panas terkenal dengan semur daging sapi empuk berbumbu kuah miso kental hangat.","en":"Famous warming bowls of tender beef stewed in rich dark miso over hot rice."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Gyuu-don_001.jpg/330px-Gyuu-don_001.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Kitsuneya%20Tsukiji","infoUrl":"https://www.google.com/search?tbm=isch&q=Kitsuneya+Tsukiji+beef+bowl"}],"note":{"id":"Boleh pilih lebih dari satu","en":"Feel free to pick more than one"}},{"id":"food_day2_dinner","dayId":"d2","kind":"food","title":{"id":"Makan Malam di Asakusa","en":"Evening Dinner in Asakusa"},"shortTitle":{"id":"Hari 2 (Sel, 2 Mar) Makan Malam Klasik Asakusa","en":"Day 2 (Tue Mar 2) Asakusa Heritage Dinner"},"options":[{"id":"d2_koyanagi","tab":"2_Restaurants_Vote","row":16,"name":{"id":"Unagi Koyanagi Asakusa (Belut Panggang sejak 1926)","en":"Unagi Koyanagi (Asakusa, est. 1926)"},"area":{"id":"Asakusa","en":"Asakusa"},"style":{"id":"Nasi Belut Panggang Arang Saus Kecap Manis","en":"Charcoal-Grilled Eel Unaju"},"desc":{"id":"Belut empuk dikukus lalu dibakar arang dengan olesan saus kecap manis gurih di atas nasi pulen hangat.","en":"Fluffy steamed-then-grilled eel glazed in sweet-savory soy tare over steamed rice."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Grilled_eel_topped_on_rice_%288174690852%29.jpg/330px-Grilled_eel_topped_on_rice_%288174690852%29.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Unagi%20Koyanagi%20Asakusa","infoUrl":"https://www.google.com/search?tbm=isch&q=Unagi+Koyanagi+Asakusa"},{"id":"d2_daikokuya","tab":"2_Restaurants_Vote","row":17,"name":{"id":"Daikokuya Tempura Asakusa (sejak 1887)","en":"Daikokuya Tempura (Asakusa, est. 1887)"},"area":{"id":"Asakusa","en":"Asakusa"},"style":{"id":"Nasi Tempura Udang Goreng Minyak Wijen Harum","en":"Historic Sesame-Oil Prawn Tendon"},"desc":{"id":"Semangkuk nasi dengan tempura udang goreng minyak wijen wangi keemasan, hanya beberapa langkah dari Kuil Senso-ji.","en":"Golden sesame-oil tempura rice bowl steps from Senso-ji."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tendon_one_meal.jpg/330px-Tendon_one_meal.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Daikokuya%20Tempura%20Asakusa","infoUrl":"https://www.google.com/search?tbm=isch&q=Daikokuya+Tempura+Asakusa+tendon"},{"id":"d2_imahan","tab":"2_Restaurants_Vote","row":18,"name":{"id":"Asakusa Imahan (Sukiyaki Wagyu Klasik)","en":"Asakusa Imahan (Kokusai-dori)"},"area":{"id":"Asakusa","en":"Asakusa Kokusai-dori"},"style":{"id":"Sukiyaki Daging Wagyu Kuah Kecap Manis Klasik","en":"Century-Old Wagyu Sukiyaki"},"desc":{"id":"Restoran berusia seabad yang menyajikan irisan tipis daging Wagyu berlemak dimasak langsung di meja dengan kuah kecap manis hangat.","en":"Famous marbled Wagyu beef simmered tableside in sweet soy warishita."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Sukiyaki_01.jpg/330px-Sukiyaki_01.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Asakusa%20Imahan%20Kokusai-dori","infoUrl":"https://www.google.com/search?tbm=isch&q=Asakusa+Imahan+sukiyaki"}]},{"id":"route_day3","dayId":"d3","kind":"activity","title":{"id":"Tujuan Kereta Wisata Hari ke-3","en":"Day 3 Scenic Train Destination"},"shortTitle":{"id":"Hari 3 (Rab, 3 Mar) Wisata Kereta Pemandangan","en":"Day 3 (Wed Mar 3) Scenic Train Excursion"},"options":[{"id":"act_day3_0","tab":"1_Activities_Vote","row":11,"name":{"id":"Festival Sakura Awal Kawazu (Pesisir Izu)","en":"Kawazu Early Cherry Blossom Festival (Izu Coast)"},"area":{"id":"Pesisir Izu · Kawazu","en":"Izu Coast · Kawazu"},"style":{"id":"Sakura Pink Mekar Awal (~13°C)","en":"Early Pink Sakura (~13°C)"},"desc":{"id":"Kereta ekspres Odoriko langsung dari Tokyo melewati pesisir laut menuju jalan datar tepi sungai penuh terowongan bunga sakura pink tua!","en":"Direct coastal Odoriko express from Tokyo Station to flat riverside tunnels of deep-pink early sakura + ocean views."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Cherry_blossom_%28Cerasus_lannesiana_Carri%C3%A8re%2C_1872_%27Kawazu-zakura%27%29.JPG/330px-Cherry_blossom_%28Cerasus_lannesiana_Carri%C3%A8re%2C_1872_%27Kawazu-zakura%27%29.JPG","mapUrl":"https://www.google.com/maps/search/?api=1&query=Kawazu%20Cherry%20Blossoms%20Shizuoka","infoUrl":"https://www.google.com/search?tbm=isch&q=Kawazu+cherry+blossom+festival"},{"id":"act_day3_1","tab":"1_Activities_Vote","row":12,"name":{"id":"Kuil Bersejarah UNESCO Nikko Toshogu","en":"UNESCO Nikko Toshogu Shrine"},"area":{"id":"Nikko","en":"Nikko"},"style":{"id":"Hutan Pohon Cedar Bersejarah","en":"Historic Cedar Forests"},"desc":{"id":"Kompleks kuil ukiran emas Tokugawa yang megah di tengah hutan pohon cedar raksasa (kadang berselimut salju tipis, suhu ~2–8°C).","en":"Lavish gold-and-wood Tokugawa shrine complex nestled in giant cedar forests (often lightly dusted with snow)."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/200801_Nikko_Tosho-gu_Nikko_Japan03s3.jpg/330px-200801_Nikko_Tosho-gu_Nikko_Japan03s3.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Nikko%20Toshogu%20Shrine","infoUrl":"https://www.google.com/search?tbm=isch&q=Nikko+Toshogu+Shrine+March"}]},{"id":"food_day3_lunch","dayId":"d3","kind":"food","title":{"id":"Makan Siang di Pesisir Kawazu","en":"Midday Lunch in Coastal Kawazu"},"shortTitle":{"id":"Hari 3 (Rab, 3 Mar) Makan Siang Sakura Kawazu","en":"Day 3 (Wed Mar 3) Kawazu Sakura Lunch"},"options":[{"id":"d3_kinmedai","tab":"2_Restaurants_Vote","row":21,"name":{"id":"Paket Ikan Kakap Merah Masak Kecap Khas Izu (Kokoro)","en":"Local Izu Kinmedai Set (Kokoro / Station Teishoku)"},"area":{"id":"Dekat Stasiun Kawazu","en":"Near Kawazu Station"},"style":{"id":"Ikan Kakap Merah Masak Kuah Kecap Jahe (Matang 100%)","en":"Kinmedai no Nitsuke (Simmered Snapper)"},"desc":{"id":"Ikan kakap merah khas pesisir Izu dimasak kecap manis & jahe hingga meresap lembut (100% matang — disukai orang tua Indonesia!).","en":"Izu's signature whole golden-eye snapper braised in sweet soy & ginger (100% cooked!)."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Food_sample_of_a_Kanazawa_set_meal_with_grilled_fish%2C_March_2026.jpg/330px-Food_sample_of_a_Kanazawa_set_meal_with_grilled_fish%2C_March_2026.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Kawazu%20Station%20Shizuoka%20restaurant","infoUrl":"https://www.google.com/search?tbm=isch&q=Kinmedai+no+nitsuke+Kawazu"},{"id":"d3_hamanoya","tab":"2_Restaurants_Vote","row":22,"name":{"id":"Rumah Mie Soba Hamanoya (Kawazu)","en":"Sobadokoro Hamanoya (Kawazu)"},"area":{"id":"Kawazu","en":"Kawazu Town"},"style":{"id":"Mie Soba / Udon Kuah Panas + Tempura Udang","en":"Hot Prawn Tempura Soba / Udon"},"desc":{"id":"Kedai mie hangat yang nyaman milik warga lokal, tepat di dekat jalur jalan santai bunga sakura tepi sungai.","en":"Warm, cozy local noodle house near the cherry blossom riverbanks."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg/330px-%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Hamanoya%20Kawazu","infoUrl":"https://www.google.com/search?tbm=isch&q=Hamanoya+Kawazu+soba+tempura"},{"id":"d3_stalls","tab":"2_Restaurants_Vote","row":23,"name":{"id":"Stan Jajanan Panas Festival Sakura Kawazu","en":"Kawazu River Sakura Festival Stalls"},"area":{"id":"Tepi Sungai Kawazu","en":"Kawazu Riverside"},"style":{"id":"Jajanan Hangat Kaki Lima Festival","en":"Hot Street Food Grazing"},"desc":{"id":"Jajan santai ikan panggang tusuk, kroket daging hangat, mie goreng yakisoba & kue ikan taiyaki isi kacang merah.","en":"Grilled ayu fish, hot beef croquettes, yakisoba & pink sakura taiyaki."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Taiyaki_003.jpg/330px-Taiyaki_003.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Kawazu%20River%20Sakura%20Promenade","infoUrl":"https://www.google.com/search?tbm=isch&q=Kawazu+Sakura+Festival+food+stalls"}]},{"id":"food_day3_dinner","dayId":"d3","kind":"food","title":{"id":"Makan Malam Praktis di Stasiun Tokyo","en":"Easy Return Dinner at Tokyo Station"},"shortTitle":{"id":"Hari 3 (Rab, 3 Mar) Makan Malam Stasiun Tokyo","en":"Day 3 (Wed Mar 3) Tokyo Station Dinner"},"options":[{"id":"d3_ramen","tab":"2_Restaurants_Vote","row":26,"name":{"id":"Tokyo Ramen Street (Stasiun Tokyo Bawah Tanah)","en":"Tokyo Ramen Street (Rokurinsha or Soranoiro NIPPON)"},"area":{"id":"Bawah Tanah Stasiun Tokyo","en":"Tokyo Station Underground"},"style":{"id":"Ramen Kuah Kaldu Kental / Ramen Ayam Hangat","en":"Rich Tsukemen or Chicken Ramen"},"desc":{"id":"Praktis di dalam stasiun — mie celup kuah kental terkenal atau ramen kuah kaldu ayam hangat yang ringan.","en":"Right inside the station — hearty dipping noodles or warm chicken/veggie ramen."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg/330px-Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tokyo%20Ramen%20Street","infoUrl":"https://www.google.com/search?tbm=isch&q=Tokyo+Ramen+Street+Rokurinsha"},{"id":"d3_rikyu","tab":"2_Restaurants_Vote","row":27,"name":{"id":"Rikyu Gyutan — Stasiun Tokyo Gransta","en":"Rikyu Gyutan (Tokyo Station Gransta)"},"area":{"id":"Stasiun Tokyo","en":"Tokyo Station Gransta"},"style":{"id":"Paket Lidah Sapi Panggang Arang & Sup Buntut","en":"Charcoal-Grilled Beef Tongue & Soup"},"desc":{"id":"Irisan lidah sapi tebal empuk dipanggang arang, disajikan dengan nasi hangat dan sup kaldu buntut bening.","en":"Thick charcoal-grilled beef tongue set with hot oxtail broth."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Gyutan_teishoku.JPG/330px-Gyutan_teishoku.JPG","mapUrl":"https://www.google.com/maps/search/?api=1&query=Rikyu%20Tokyo%20Station%20Gransta","infoUrl":"https://www.google.com/search?tbm=isch&q=Rikyu+Gyutan+Tokyo+Station"},{"id":"d3_kaneko","tab":"2_Restaurants_Vote","row":28,"name":{"id":"Kaneko Hannosuke (Nihonbashi)","en":"Kaneko Hannosuke (Nihonbashi)"},"area":{"id":"Nihonbashi","en":"Nihonbashi"},"style":{"id":"Nasi Tempura Udang, Ikan & Telur Renyah Melimpah","en":"Crisp Edomae Tendon Bowl"},"desc":{"id":"Nasi mangkuk tempura sangat terkenal dengan udang besar, belut goreng garing & telur setengah matang saus kecap.","en":"Famous overflowing tempura rice bowl with prawns, eel & soft-boiled egg."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tendon_one_meal.jpg/330px-Tendon_one_meal.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Kaneko%20Hannosuke%20Nihonbashi","infoUrl":"https://www.google.com/search?tbm=isch&q=Kaneko+Hannosuke+Nihonbashi+tendon"}]},{"id":"route_day4_gala","dayId":"d4","kind":"activity","title":{"id":"Aktivitas Salju di GALA Yuzawa","en":"Snow Experience at GALA Yuzawa"},"note":{"id":"Tanpa perlu keahlian ski","en":"No skiing experience needed"},"shortTitle":{"id":"Hari 4 (Kam, 4 Mar) Main Salju GALA Yuzawa","en":"Day 4 (Thu Mar 4) GALA Yuzawa Snow Fun"},"options":[{"id":"act_day4_0","tab":"1_Activities_Vote","row":15,"name":{"id":"Kereta Gantung + Area Main Salju, Seluncur & Kafe Hangat","en":"Scenic Gondola + Snow Play, Sledding & Heated Café"},"area":{"id":"GALA Yuzawa","en":"GALA Yuzawa"},"style":{"id":"Santai, Hangat & Nyaman","en":"Relaxed & Cozy"},"desc":{"id":"Santai 2,5–3 jam pegang salju tebal, main seluncuran ringan, dan foto-foto sesuka hati — kafe hangat berpenghangat ada persis di sebelahnya.","en":"Relaxed 2.5–3 hrs touching deep snow, gentle sledding, and taking photos at your own pace with warm cafés steps away."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Gala-Yuzawa_Station.JPG/330px-Gala-Yuzawa_Station.JPG","mapUrl":"https://www.google.com/maps/search/?api=1&query=GALA%20Yuzawa%20Station","infoUrl":"https://www.google.com/search?tbm=isch&q=GALA+Yuzawa+sledding+snow+play"},{"id":"act_day4_1","tab":"1_Activities_Vote","row":16,"name":{"id":"Tur Mobil Salju (Snowmobile / Buggy) Berpemandu + Gondola","en":"Guided Snowmobile / Snow-Buggy Tour + Gondola"},"area":{"id":"GALA Yuzawa","en":"GALA Yuzawa"},"style":{"id":"Petualangan Naik Mobil Salju","en":"Scenic Ride Adventure"},"desc":{"id":"Naik kendaraan salju ditemani pemandu melintasi padang salju atas dengan pemandangan gunung — tanpa perlu bisa main ski.","en":"Exciting guided ride across upper snowfields with zero skiing skills required."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/SnowmobilesYellowstone.jpg/330px-SnowmobilesYellowstone.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=GALA%20Yuzawa%20Snow%20Resort","infoUrl":"https://www.google.com/search?tbm=isch&q=GALA+Yuzawa+snowmobile+tour"}]},{"id":"food_day4_dinner","dayId":"d4","kind":"food","title":{"id":"Makan Malam Kuah Hangat di Ginza","en":"Warm Post-Snow Hotpot in Ginza"},"shortTitle":{"id":"Hari 4 (Kam, 4 Mar) Makan Malam Hotpot Sehabis Salju","en":"Day 4 (Thu Mar 4) Post-Snow Hotpot Dinner"},"options":[{"id":"d4_sukiyaki","tab":"2_Restaurants_Vote","row":31,"name":{"id":"GOKU Wagyu Sukiyaki atau Ginza Yoshizawa (Ginza)","en":"GOKU Wagyu Sukiyaki (Higashi-Ginza) or Ginza Yoshizawa"},"area":{"id":"Ginza","en":"Higashi-Ginza / Ginza"},"style":{"id":"Sukiyaki Daging Wagyu A5 Masak di Meja","en":"Tableside A5 Wagyu Sukiyaki"},"desc":{"id":"Santapan hangat paling nikmat sehabis pulang dari salju GALA Yuzawa — daging sapi Wagyu A5 lembut dimasak saus manis di meja.","en":"Ultimate warm comfort after GALA Yuzawa snow — marbled A5 Wagyu in sweet soy."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Sukiyaki_01.jpg/330px-Sukiyaki_01.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=GOKU%20Wagyu%20Sukiyaki%20Higashi-Ginza","infoUrl":"https://www.google.com/search?tbm=isch&q=Ginza+Wagyu+sukiyaki"},{"id":"d4_yamawarau","tab":"2_Restaurants_Vote","row":32,"name":{"id":"Shabu-Shabu Yamawarau (Ginza)","en":"Shabu-Shabu Yamawarau (Ginza)"},"area":{"id":"Ginza","en":"Ginza 3-Chome"},"style":{"id":"Panci Tembaga Shabu-Shabu Pribadi per Orang","en":"Personal Copper-Pot Shabu-Shabu"},"desc":{"id":"Setiap tamu dapat 1 panci tembaga pribadi berisi kaldu panas untuk mencelup daging sapi Wagyu atau babi Yamagata segar.","en":"Each person gets their own bubbling copper pot of Wagyu beef or Yamagata pork."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Shabu-shabu-01.jpg/330px-Shabu-shabu-01.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Shabu-shabu%20Yamawarau%20Ginza","infoUrl":"https://www.google.com/search?tbm=isch&q=Shabu+shabu+Yamawarau+Ginza"},{"id":"d4_tsurutontan","tab":"2_Restaurants_Vote","row":33,"name":{"id":"Tsurutontan (Tokyu Plaza Ginza Lt. 10)","en":"Tsurutontan (Tokyu Plaza Ginza)"},"area":{"id":"Tokyu Plaza Ginza Lt. 10","en":"Tokyu Plaza Ginza 10F"},"style":{"id":"Mie Udon Kenyal Kuah Panas dalam Mangkuk Jumbo","en":"Artisanal Hot Udon in Giant Bowls"},"desc":{"id":"Mie udon kuah sukiyaki daging, kari, atau kaldu gurih dalam mangkuk super besar dengan pemandangan malam Ginza.","en":"Sukiyaki, cream, or curry udon in giant bowls with Ginza night views."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/%E9%B6%8F%E5%A4%A9%E3%81%AE%E3%81%86%E3%81%A9%E3%82%93.jpg/330px-%E9%B6%8F%E5%A4%A9%E3%81%AE%E3%81%86%E3%81%A9%E3%82%93.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tsurutontan%20Udon%20Noodle%20Brasserie%20Ginza","infoUrl":"https://www.google.com/search?tbm=isch&q=Tsurutontan+Ginza+udon"}]},{"id":"food_day5_lunch","dayId":"d5","kind":"food","title":{"id":"Makan Siang di Gunung Fuji & Danau Kawaguchiko","en":"Lunch by Mt. Fuji & Lake Kawaguchiko"},"shortTitle":{"id":"Hari 5 (Jum, 5 Mar) Makan Siang Gunung Fuji","en":"Day 5 (Fri Mar 5) Mt. Fuji / Kawaguchiko Lunch"},"options":[{"id":"d5_fudou","tab":"2_Restaurants_Vote","row":36,"name":{"id":"Houtou Fudou (Depan Stasiun Kawaguchiko / Gedung Awan)","en":"Houtou Fudou (Kawaguchiko Station Front or Cloud Bldg)"},"area":{"id":"Kawaguchiko","en":"Kawaguchiko"},"style":{"id":"Sup Mie Tebal Panci Besi Labu & Sayur Khas Fuji","en":"Iron-Pot Pumpkin Miso Noodle Stew"},"desc":{"id":"Kuliner wajib Gunung Fuji: mie gandum lebar kenyal dimasak mendidih di panci besi dengan labu kuning manis & sayuran kuah miso.","en":"Classic Yamanashi wide wheat noodles simmered with sweet pumpkin & veggies in miso."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Houtou.jpg/330px-Houtou.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Houtou%20Fudou%20Kawaguchiko%20Station","infoUrl":"https://www.google.com/search?tbm=isch&q=Houtou+Fudou+Kawaguchiko"},{"id":"d5_kosaku","tab":"2_Restaurants_Vote","row":37,"name":{"id":"Koshu Houtou Kosaku (Kawaguchiko)","en":"Koshu Houtou Kosaku (Kawaguchiko)"},"area":{"id":"Fujikawaguchiko","en":"Fujikawaguchiko"},"style":{"id":"Mie Panci Besi Miso Pilihan Daging Ayam/Bebek/Kepiting","en":"Pork, Chicken, Duck, or Crab Houtou"},"desc":{"id":"Pilihan paling pas jika ingin sup mie panci besi kayu-klasik yang lengkap dengan isian ayam, bebek, babi, atau kepiting.","en":"Great if you want hearty meat or crab simmered in your iron-pot houtou!"},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Houtou.jpg/330px-Houtou.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Koshu%20Hoto%20Kosaku%20Kawaguchiko","infoUrl":"https://www.google.com/search?tbm=isch&q=Hoto+Kosaku+Kawaguchiko"},{"id":"d5_idaten","tab":"2_Restaurants_Vote","row":38,"name":{"id":"Fuji Tempura Idaten (Kawaguchiko)","en":"Fuji Tempura Idaten"},"area":{"id":"Dekat Stasiun Kawaguchiko","en":"Near Kawaguchiko Station"},"style":{"id":"Nasi Tempura Menara Bentuk Gunung Fuji & Udon","en":"\"Mt. Fuji\" Stacked Tempura & Udon"},"desc":{"id":"Semangkuk nasi dengan tempura udang & sayur disusun tinggi menyerupai Gunung Fuji plus set udon hangat.","en":"Towering Mt. Fuji-shaped tempura rice bowls and warm noodle sets."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Tempura_01.jpg/330px-Tempura_01.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Fuji%20Tempura%20Idaten%20Kawaguchiko","infoUrl":"https://www.google.com/search?tbm=isch&q=Fuji+Tempura+Idaten"}]},{"id":"food_day5_dinner","dayId":"d5","kind":"food","title":{"id":"Makan Malam Santai Sekembalinya di Tokyo","en":"Relaxed Evening Dinner Back in Tokyo"},"shortTitle":{"id":"Hari 5 (Jum, 5 Mar) Makan Malam Santai di Tokyo","en":"Day 5 (Fri Mar 5) Casual Tokyo Return Dinner"},"options":[{"id":"d5_yakitori","tab":"2_Restaurants_Vote","row":41,"name":{"id":"Sate Ayam Panggang Arang Yakitori (Ginza / Yurakucho)","en":"Charcoal Yakitori (Ginza Bird Land or Yurakucho / Torikizoku)"},"area":{"id":"Ginza / Yurakucho","en":"Ginza / Yurakucho"},"style":{"id":"Sate Ayam Bakar Arang & Nasi/Kaldu Hangat","en":"Grilled Chicken Skewers & Broth"},"desc":{"id":"Bisa pilih restoran sate ayam bakar arang yang tenang & nyaman (Bird Land) atau kedai santai yang meriah di Yurakucho.","en":"Choose between a calm sit-down yakitori dining room (Bird Land) or lively charcoal skewers in Yurakucho."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Cooking_yakitori.jpg/330px-Cooking_yakitori.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Ginza%20Bird%20Land","infoUrl":"https://www.google.com/search?tbm=isch&q=Ginza+Bird+Land+yakitori"},{"id":"d5_swiss","tab":"2_Restaurants_Vote","row":42,"name":{"id":"Nasi Kari Katsu Pertama di Dunia (Ginza Swiss — sejak 1947)","en":"Japanese Katsu Curry (Ginza Swiss — est. 1947)"},"area":{"id":"Ginza","en":"Ginza"},"style":{"id":"Pelopor Nasi Kari Katsu Jepang Sejak 1947","en":"Birthplace of Katsu Curry!"},"desc":{"id":"Restoran bersejarah penemu menu Katsu Curry — potongan daging goreng garing disiram saus kari kental manis-gurih hangat.","en":"Crispy pork cutlet over rich slow-simmered Japanese curry at the 1947 originator."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/%E3%81%A8%E3%82%93%E3%81%8B%E3%82%89%E4%BA%AD_%E6%AD%A6%E8%94%B5%E9%87%8E%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%81%8B%E3%81%A4%E3%82%AB%E3%83%AC%E3%83%BC_-_1.jpg/330px-%E3%81%A8%E3%82%93%E3%81%8B%E3%82%89%E4%BA%AD_%E6%AD%A6%E8%94%B5%E9%87%8E%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%81%8B%E3%81%A4%E3%82%AB%E3%83%AC%E3%83%BC_-_1.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Ginza%20Swiss%20Tokyo","infoUrl":"https://www.google.com/search?tbm=isch&q=Ginza+Swiss+katsu+curry"}]},{"id":"food_day6_meals","dayId":"d6","kind":"food","title":{"id":"Makan Siang Sekitar Meiji Jingu, Omotesando & Shinjuku","en":"Lunch Around Meiji Jingu, Omotesando & Shinjuku"},"shortTitle":{"id":"Hari 6 (Sab, 6 Mar) Kuliner Rute Meiji Jingu, Shinjuku & Ginza","en":"Day 6 (Sat Mar 6) Meiji Jingu, Shinjuku & Ginza Day"},"options":[{"id":"d6_maisen","tab":"2_Restaurants_Vote","row":45,"name":{"id":"Tonkatsu Maisen (Cabang Utama Aoyama)","en":"Tonkatsu Maisen Aoyama Honten"},"area":{"id":"Omotesando (jalan kaki dari Kuil Meiji Jingu)","en":"Omotesando (walkable from Meiji Jingu)"},"style":{"id":"Katsu Daging Super Empuk (Bisa Dipotong Sumpit)","en":"Famous \"Chopstick-Tender\" Tonkatsu"},"desc":{"id":"Katsu daging legendaris yang terkenal super empuk, berlokasi di gedung klasik tahun 1960-an.","en":"Tender pork cutlets inside a retro 1960s converted bathhouse hall."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tonkatsu_of_Kimukatsu.jpg/330px-Tonkatsu_of_Kimukatsu.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tonkatsu%20Maisen%20Aoyama%20Honten","infoUrl":"https://www.google.com/search?tbm=isch&q=Tonkatsu+Maisen+Aoyama+Honten"},{"id":"d6_motomura","tab":"2_Restaurants_Vote","row":46,"name":{"id":"Gyukatsu Motomura — Katsu Daging Sapi (Shinjuku)","en":"Gyukatsu Motomura (Shinjuku)"},"area":{"id":"Shinjuku","en":"Shinjuku"},"style":{"id":"Katsu Daging Sapi Panggang Batu Panas Pribadi","en":"Hot-Stone Seared Beef Cutlet"},"desc":{"id":"Katsu daging sapi renyah yang bisa dipanggang sendiri di atas batu panas meja sampai 100% matang sesuai selera orang tua.","en":"Crispy breaded beef cutlet seared fully cooked to your liking on a personal tabletop stone."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/%22Amai-Yuwaku%22_Special_Loin_Pork_Cutlet1.jpg/330px-%22Amai-Yuwaku%22_Special_Loin_Pork_Cutlet1.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Gyukatsu%20Motomura%20Shinjuku","infoUrl":"https://www.google.com/search?tbm=isch&q=Gyukatsu+Motomura+Shinjuku"},{"id":"d6_takashimaya","tab":"2_Restaurants_Vote","row":47,"name":{"id":"Mal Takashimaya Shinjuku (Taman Restoran Lt. 12–14)","en":"Takashimaya Times Square Shinjuku (12F–14F Dining Park)"},"area":{"id":"Sebelah Taman Shinjuku Gyoen","en":"Next to Shinjuku Gyoen"},"style":{"id":"Pilihan Lengkap: Belut, Steak Hamburg, Tempura & Mie","en":"Unagi, Hamburg, Tempura & Soba"},"desc":{"id":"Lantai khusus puluhan restoran ber-AC hangat dengan akses lift & kursi nyaman — bebas pilih menu sesuai selera masing-masing.","en":"Heated elevator-access dining floors with relaxed seating for every palate."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/JRE_Shinjuku-STA_South.jpg/330px-JRE_Shinjuku-STA_South.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Takashimaya%20Times%20Square%20Shinjuku","infoUrl":"https://www.google.com/search?tbm=isch&q=Shinjuku+Takashimaya+Restaurants+13F"}],"note":{"id":"Sebelum jalan santai sore di Ginza Pedestrian Paradise","en":"Before our Saturday afternoon walk on car-free Ginza Boulevard"}},{"id":"food_day7_lunch","dayId":"d7","kind":"food","title":{"id":"Makan Siang di Kota Tua Kamakura","en":"Midday Lunch in Historic Kamakura"},"shortTitle":{"id":"Hari 7 (Min, 7 Mar) Makan Siang Kamakura","en":"Day 7 (Sun Mar 7) Historic Kamakura Lunch"},"options":[{"id":"d7_kamameshi","tab":"2_Restaurants_Vote","row":50,"name":{"id":"Nasi Panci Besi Kamakura (Kamakama / Akinai)","en":"Kamakura Kamameshi (Kamakama / Akinai)"},"area":{"id":"Dekat Stasiun Kamakura","en":"Near Kamakura Station"},"style":{"id":"Nasi Kukus Panci Besi (Ayam/Sapi/Kepiting) + Kaldu","en":"Steaming Iron-Pot Rice + Dashi"},"desc":{"id":"Nasi kukus harum di panci besi pribadi dengan topping ayam, sapi, kepiting, atau teri matang plus kuah kaldu dashi panas.","en":"Individual iron pots of rice steamed with chicken, beef, crab, or boiled whitebait + hot dashi."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/%E9%B6%8F%E9%87%9C%E9%A3%AF%EF%BC%88%E9%A7%92%E4%B9%8B%E5%B1%8B%EF%BC%89.jpg/330px-%E9%B6%8F%E9%87%9C%E9%A3%AF%EF%BC%88%E9%A7%92%E4%B9%8B%E5%B1%8B%EF%BC%89.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Kamakura%20Kamameshi%20Kamakama","infoUrl":"https://www.google.com/search?tbm=isch&q=Kamakura+Kamameshi+Kamakama"},{"id":"d7_matsubara","tab":"2_Restaurants_Vote","row":51,"name":{"id":"Kamakura Matsubara-an (dekat Patung Buddha)","en":"Kamakura Matsubara-an (near Hase-dera)"},"area":{"id":"Area Hase (dekat Patung Buddha Raksasa)","en":"Hase (near Great Buddha)"},"style":{"id":"Mie Soba Buatan Tangan & Tempura Udang Renyah","en":"Handmade Soba & Crisp Tempura"},"desc":{"id":"Mie soba tradisional dan tempura garing di dalam rumah kayu klasik tahun 1930-an yang asri.","en":"Artisanal soba noodles and crisp tempura in a restored 1930s wooden villa."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg/330px-%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Kamakura%20Matsubara-an","infoUrl":"https://www.google.com/search?tbm=isch&q=Kamakura+Matsubara-an"}]},{"id":"food_day7_dinner","dayId":"d7","kind":"food","title":{"id":"Makan Malam di Pecinan Yokohama","en":"Evening Feast in Yokohama Chinatown"},"shortTitle":{"id":"Hari 7 (Min, 7 Mar) Makan Malam Pecinan Yokohama","en":"Day 7 (Sun Mar 7) Yokohama Chinatown Dinner"},"options":[{"id":"d7_manchinro","tab":"2_Restaurants_Vote","row":54,"name":{"id":"Manchinro Honten Pecinan Yokohama (sejak 1892)","en":"Manchinro Honten (萬珍樓 本店, est. 1892)"},"area":{"id":"Pecinan Yokohama","en":"Yokohama Chinatown"},"style":{"id":"Hidangan Kanton Klasik, Dim Sum & Bebek Panggang","en":"Grand Cantonese Dim Sum & Roast Duck"},"desc":{"id":"Restoran Kanton megah bermeja bundar luas, menyajikan bebek panggang, dim sum & tumisan lembut bebas MSG yang cocok untuk orang tua.","en":"Spacious round tables, additive-free Cantonese dishes & dim sum parents love."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Japan%2C_Kanagawa_-_Yokohama_Chinatown.jpg/330px-Japan%2C_Kanagawa_-_Yokohama_Chinatown.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Manchinro%20Honten%20Yokohama%20Chinatown","infoUrl":"https://www.google.com/search?tbm=isch&q=Manchinro+Honten+Yokohama+Chinatown"},{"id":"d7_jogenro","tab":"2_Restaurants_Vote","row":55,"name":{"id":"Jogenro / Heichinrou Pecinan Yokohama","en":"Heichinrou or Jogenro (状元樓, est. 1955)"},"area":{"id":"Pecinan Yokohama","en":"Yokohama Chinatown"},"style":{"id":"Xiao Long Bao Kuah Hangat, Babi Rebus & Mie","en":"Shanghai Xiao Long Bao & Pork Belly"},"desc":{"id":"Terkenal dengan dim sum xiao long bao berkaldu hangat, semur daging empuk berbumbu manis-gurih & mie kuah klasik Shanghai.","en":"Refined Shanghai soup dumplings, braised pork belly, and rich noodle dishes."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/A_Xiaolongbao_from_The_Modern_Shanghai.jpg/330px-A_Xiaolongbao_from_The_Modern_Shanghai.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Jogenro%20Yokohama%20Chinatown","infoUrl":"https://www.google.com/search?tbm=isch&q=Jogenro+Yokohama+Chinatown"},{"id":"d7_buncrawl","tab":"2_Restaurants_Vote","row":56,"name":{"id":"Wisata Jajanan Bakpao Jumbo & Bao Panggang (Edosei + Pengtian)","en":"Chinatown Steamed Bun & Pan-Fried Bao Crawl (Edosei + Pengtian)"},"area":{"id":"Jalan Utama Pecinan","en":"Chinatown Main Street"},"style":{"id":"Bakpao Daging Kukus & Bao Panggang Renyah","en":"Casual Hot Street Buns"},"desc":{"id":"Seru makan santai bakpao kukus ukuran raksasa hangat berisi daging cincang plus pangsit goreng renyah berkaldu.","en":"Fun street feast of giant steamed pork buns and crispy pan-fried soup dumplings."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Baozi_Chengdu.JPG/330px-Baozi_Chengdu.JPG","mapUrl":"https://www.google.com/maps/search/?api=1&query=Edosei%20Yokohama%20Chinatown","infoUrl":"https://www.google.com/search?tbm=isch&q=Yokohama+Chinatown+Edosei+steamed+bun"}]},{"id":"route_day8","dayId":"d8","kind":"activity","title":{"id":"Pilihan Jalan-Jalan Hari Senin","en":"Monday Daytime Outing"},"note":{"id":"Hari Senin jauh lebih lengang dibanding akhir pekan","en":"Monday crowds are much calmer than weekends"},"shortTitle":{"id":"Hari 8 (Sen, 8 Mar) Pilihan Bebas Hari Kerja","en":"Day 8 (Mon Mar 8) Weekday Family Choice"},"options":[{"id":"act_day8_0","tab":"1_Activities_Vote","row":19,"name":{"id":"Kota Tua \"Little Edo\" Kawagoe + Sore di Ginza / Akihabara","en":"\"Little Edo\" Kawagoe Old Town + Afternoon Ginza / Akihabara Stroll"},"area":{"id":"Kawagoe · Ginza / Akihabara","en":"Kawagoe · Ginza / Akihabara"},"style":{"id":"Kota Tua, Ginza & Akihabara","en":"Old Town, Ginza & Akihabara"},"desc":{"id":"Jalanan kota tua zaman Edo dengan toko klasik, Menara Lonceng & camilan ubi panggang manis, dilanjutkan jalan santai & belanja sore di Ginza atau Akihabara.","en":"Preserved clay-walled merchant streets, historic Bell Tower & roasted sweet-potato treats, plus relaxed afternoon Ginza or Akihabara strolling & shopping."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Kurazukuri_Street_in_Little_Edo.jpg/330px-Kurazukuri_Street_in_Little_Edo.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Kawagoe%20Kurazukuri%20Old%20Street","infoUrl":"https://www.google.com/search?tbm=isch&q=Kawagoe+Little+Edo+Japan"},{"id":"act_day8_1","tab":"1_Activities_Vote","row":20,"name":{"id":"Tokyo DisneySea","en":"Tokyo DisneySea"},"area":{"id":"Maihama · Tokyo Bay","en":"Maihama · Tokyo Bay"},"style":{"id":"Taman Disney Unik Hanya di Jepang","en":"Unique to Japan"},"desc":{"id":"Taman Disney satu-satunya di dunia bertema pelabuhan Eropa — naik gondola Venesia, kapal uap santai, pertunjukan indoor hangat & area baru Fantasy Springs.","en":"Uniquely Japanese park — European harbors, Venetian gondolas, steamer boats, indoor shows & Fantasy Springs."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Mediterranean_Harbor_%28DisneySea%29_at_Night_-_Dec_2019.jpg/330px-Mediterranean_Harbor_%28DisneySea%29_at_Night_-_Dec_2019.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tokyo%20DisneySea","infoUrl":"https://www.google.com/search?tbm=isch&q=Tokyo+DisneySea+Fantasy+Springs"},{"id":"act_day8_2","tab":"1_Activities_Vote","row":21,"name":{"id":"Tokyo Disneyland","en":"Tokyo Disneyland"},"area":{"id":"Maihama · Tokyo Bay","en":"Maihama · Tokyo Bay"},"style":{"id":"Taman Klasik & Rute Datar Nyaman","en":"Classic & Flat"},"desc":{"id":"Taman bermain klasik dengan jalan datar nyaman sekitar Kastil Cinderella, parade meriah & wahana Beauty and the Beast.","en":"Classic flat park around Cinderella Castle, grand parades & Beauty and the Beast dark ride."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Tokyo_Disneyland_Cinderella_Castle_2023-07-02.jpg/330px-Tokyo_Disneyland_Cinderella_Castle_2023-07-02.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tokyo%20Disneyland","infoUrl":"https://www.google.com/search?tbm=isch&q=Tokyo+Disneyland+Beauty+and+the+Beast"},{"id":"act_day8_3","tab":"1_Activities_Vote","row":22,"name":{"id":"Gotemba Premium Outlets (Belanja Pemandangan Fuji)","en":"Gotemba Premium Outlets"},"area":{"id":"Gotemba · Dekat Gn. Fuji","en":"Gotemba · Mt. Fuji View"},"style":{"id":"Belanja Brand + View Gunung Fuji","en":"Shopping + Fuji Views"},"desc":{"id":"Bus langsung dari pusat Tokyo menuju kawasan belanja terbuka dengan pemandangan dekat Gunung Fuji yang megah.","en":"Direct bus from central Tokyo to open-air brand outlets with sweeping close-up Mt. Fuji views."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Gotemba_premium_outlets1.jpg/330px-Gotemba_premium_outlets1.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Gotemba%20Premium%20Outlets","infoUrl":"https://www.google.com/search?tbm=isch&q=Gotemba+Premium+Outlets+Mount+Fuji"}]},{"id":"food_day8_dinner","dayId":"d8","kind":"food","title":{"id":"Makan Malam Perpisahan di Tokyo","en":"Farewell Dinner in Tokyo"},"shortTitle":{"id":"Hari 8 (Sen, 8 Mar) Makan Malam Perpisahan","en":"Day 8 (Mon Mar 8) Open-Monday Farewell Dinner"},"options":[{"id":"d8_jojoen","tab":"2_Restaurants_Vote","row":59,"name":{"id":"Jojoen Yakiniku — Mal KITTE Stasiun Tokyo Lt. 6","en":"Jojoen (叙々苑) KITTE Marunouchi (6F)"},"area":{"id":"Stasiun Tokyo (KITTE Lt. 6)","en":"Tokyo Station (KITTE 6F)"},"style":{"id":"BBQ Daging Sapi Empuk Tanpa Asap (Sofa Nyaman)","en":"Comfortable Booth Yakiniku (Smoke-Free)"},"desc":{"id":"Buka hari Senin; kursi sofa lebar empuk menghadap lampu malam Stasiun Tokyo, bebas bau asap & pelayanan sangat ramah.","en":"Open daily; wide cushioned booths overlooking lit-up Tokyo Station, zero smoke, top service."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Yakiniku_002.jpg/330px-Yakiniku_002.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Jojoen%20KITTE%20Marunouchi","infoUrl":"https://www.google.com/search?tbm=isch&q=Jojoen+KITTE+Marunouchi"},{"id":"d8_ushigoro","tab":"2_Restaurants_Vote","row":60,"name":{"id":"Yakiniku Ushigoro (Ginza)","en":"Yakiniku Ushigoro (Ginza)"},"area":{"id":"Ginza","en":"Ginza"},"style":{"id":"BBQ Daging Wagyu Lembut (Dipanggangkan Staf)","en":"Marbled Wagyu Yakiniku (Grilled by Staff)"},"desc":{"id":"Buka hari Senin; lidah sapi empuk & sirloin Wagyu A5 lumer di mulut yang langsung dipanggangkan sempurna oleh pelayan di meja.","en":"Open daily; extraordinary marbled beef tongue, sirloin, and staff-grilled melt-in-your-mouth cuts."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Tajimagyu2.jpg/330px-Tajimagyu2.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Yakiniku%20Ushigoro%20Ginza","infoUrl":"https://www.google.com/search?tbm=isch&q=Yakiniku+Ushigoro+Ginza"},{"id":"d8_monja","tab":"2_Restaurants_Vote","row":61,"name":{"id":"Jalan Kuliner Monjayaki Tsukishima","en":"Tsukishima Monja Street"},"area":{"id":"Tsukishima (5 mnt taksi dari Ginza)","en":"Tsukishima (5-min taxi from Ginza)"},"style":{"id":"Martabak Gurih Jepang Dimasak di Meja Panas","en":"Table-Griddle Savory Pancakes"},"desc":{"id":"Pengalaman hangat & seru: martabak gurih Jepang isi seafood/daging/keju-mochi yang langsung dimasakkan staf di meja.","en":"Fun, warm, cooked tableside by staff with seafood, pork & mochi-cheese."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Monjayaki_Before.JPG/330px-Monjayaki_Before.JPG","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tsukishima%20Monja%20Street","infoUrl":"https://www.google.com/search?tbm=isch&q=Tsukishima+Monja+Street"}],"note":{"id":"Jika siang ke Kawagoe, tersedia juga belut panggang Ichinoya atau set telur Koedo Ohana","en":"If visiting Kawagoe at noon, Ichinoya Unagi and Koedo Ohana are great local lunch options"}},{"id":"food_day9_meals","dayId":"d9","kind":"food","title":{"id":"Makan Siang Dekat teamLab & Makan Sebelum ke Bandara","en":"Lunch Beside teamLab & Pre-Flight Dinner"},"shortTitle":{"id":"Hari 9 (Sel, 9 Mar) Makan Siang Azabudai & Pra-Terbang","en":"Day 9 (Tue Mar 9) Azabudai Lunch & Pre-Flight"},"options":[{"id":"d9_azabudai","tab":"2_Restaurants_Vote","row":64,"name":{"id":"Makan Siang Azabudai Hills (Suju Masayuki / Balcony by 6th)","en":"Azabudai Hills Lunch: Suju Masayuki OR Balcony by 6th"},"area":{"id":"Azabudai Hills","en":"Azabudai Hills"},"style":{"id":"Tepat di Sebelah Museum teamLab Borderless","en":"Right Beside teamLab Borderless"},"desc":{"id":"Sangat dekat museum digital teamLab: pilih paket masakan Jepang panggang arang (Suju) ATAU steak, pasta & pancake nyaman (Balcony).","en":"Suju Masayuki (charcoal-grilled Japanese home-style sets) OR Balcony by 6th (steak, pasta & pancakes right beside teamLab)."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Azabudai_Hills_%28Garden_Plaza_B%2C_towers%2C_and_sign%3B_2025-11-06%29.jpg/330px-Azabudai_Hills_%28Garden_Plaza_B%2C_towers%2C_and_sign%3B_2025-11-06%29.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Azabudai%20Hills%20Tower%20Plaza","infoUrl":"https://www.google.com/search?tbm=isch&q=Azabudai+Hills+Suju+Masayuki+Balcony+by+6th"},{"id":"d9_daimaru","tab":"2_Restaurants_Vote","row":65,"name":{"id":"Opsi Pra-Terbang A: Mal Daimaru Tokyo Lt. 12 (Belut Panggang / Tonkatsu)","en":"Pre-Flight A: Daimaru Tokyo 12F (Hitsumabushi Nagoya Bincho / Maisen)"},"area":{"id":"Mal Daimaru Stasiun Tokyo Lt. 12","en":"Daimaru Tokyo 12F"},"style":{"id":"Makan Jam 17:15 di Atas Toko Oleh-Oleh & Taksi","en":"Eat at 5:15 PM Above Omiyage & Taxis"},"desc":{"id":"Nasi belut panggang renyah khas Nagoya (bisa dinikmati 3 cara dengan kaldu), persis di atas toko oleh-oleh & pangkalan taksi bandara!","en":"Crispy Nagoya-style grilled eel 3 ways right above souvenir shopping & the airport taxi stand!"},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Hitsumabushi1.jpg/330px-Hitsumabushi1.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Daimaru%20Tokyo%2012F","infoUrl":"https://www.google.com/search?tbm=isch&q=Hitsumabushi+Nagoya+Bincho+Daimaru+Tokyo"},{"id":"d9_edokoji","tab":"2_Restaurants_Vote","row":66,"name":{"id":"Opsi Pra-Terbang B: Bandara Haneda T3 \"Edo Koji\" (Lantai 4)","en":"Pre-Flight B: Haneda Terminal 3 \"Edo Koji\" (4F Landside)"},"area":{"id":"Bandara Haneda Terminal 3 Lt. 4","en":"Haneda T3 4F"},"style":{"id":"Check-In Koper Dulu, Baru Makan Santai","en":"Check Bags First, Dine Stress-Free"},"desc":{"id":"Titip/check-in koper lebih awal di bandara, lalu jalan santai makan Ramen hangat, Tonkatsu, atau Udon besar sebelum masuk gerbang keberangkatan.","en":"Drop luggage early at HND T3, then enjoy Setagaya Ramen, Katsusen Tonkatsu, or Tsurutontan Udon."},"photo":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Haneda-airport-terminal_3_departure.jpg/330px-Haneda-airport-terminal_3_departure.jpg","mapUrl":"https://www.google.com/maps/search/?api=1&query=Haneda%20Airport%20Terminal%203%20Edo%20Koji","infoUrl":"https://www.google.com/search?tbm=isch&q=Haneda+Terminal+3+Edo+Koji+restaurants"}]}]};
+
+      const VOTERS = [
+        { key: "mom", sheetColIndex: 1, name: { id: "Ibu", en: "Mom" } },
+        { key: "dad", sheetColIndex: 2, name: { id: "Ayah", en: "Dad" } },
+        { key: "me", sheetColIndex: 0, name: { id: "Saya", en: "Me" } }
+      ];
+
+      const UI_COPY = {
+        id: {
+          kicker: "1 – 9 Maret 2027 · Tokyo, Gunung Fuji & GALA Yuzawa",
+          fontLabel: "Ukuran teks:",
+          title: "Rencana Perjalanan Keluarga ke Jepang",
+          lead: "Pilih tujuan wisata dan tempat makan hangat yang paling disukai untuk setiap hari perjalanan kita — boleh memilih lebih dari satu di tiap bagian.",
+          who: "Memilih sebagai:",
+          viewDaily: "Jadwal Harian",
+          viewSummary: (done, total) => `Ringkasan Pilihan (${done}/${total})`,
+          allDays: "Semua Hari",
+          fixedRoute: "Rute tetap hari ini",
+          flexRoute: "Ada pilihan rute hari ini",
+          fujiLinkNote: "Lihat pilihan menginap di Danau Kawaguchiko vs. pulang-pergi",
+          pickAllHint: "Pilih semua yang menarik",
+          mapLink: "Lihat peta",
+          photoLink: "Lihat foto",
+          chooseFor: "Pilih untuk",
+          chosenBy: "Pilihan",
+          pickedPrefix: "Dipilih:",
+          waiting: "Belum dipilih",
+          tieWord: "Seri",
+          leadWord: "Unggul",
+          editDay: "Ubah pilihan →",
+          prevDay: "← Sebelumnya",
+          nextDay: "Lanjut:",
+          finishSummary: "Lihat Ringkasan →",
+          summaryHeading: "Ringkasan Semua Pilihan Keluarga",
+          summarySub: "Semua keputusan rute dan makan harian untuk 1–9 Maret 2027 terangkum di bawah ini.",
+          refresh: "Perbarui",
+          syncLoading: "Memuat pilihan...",
+          syncSaving: "Menyimpan...",
+          syncSaved: "Tersimpan",
+          syncError: "Gagal sinkron, coba lagi"
+        },
+        en: {
+          kicker: "March 1 – 9, 2027 · Tokyo, Mt. Fuji & GALA Yuzawa",
+          fontLabel: "Text size:",
+          title: "Our Family Trip to Japan",
+          lead: "Choose the sights and warm meals you would enjoy most for each day of our trip — feel free to pick more than one in any section.",
+          who: "Voting as:",
+          viewDaily: "Daily Itinerary",
+          viewSummary: (done, total) => `Summary (${done}/${total})`,
+          allDays: "All Days",
+          fixedRoute: "Fixed plan for this day",
+          flexRoute: "Includes route vote",
+          fujiLinkNote: "Compare day trip vs. Lake Kawaguchiko overnight in Trip Style",
+          pickAllHint: "Pick any you like",
+          mapLink: "View map",
+          photoLink: "View photos",
+          chooseFor: "Pick for",
+          chosenBy: "Picked ·",
+          pickedPrefix: "Picked by:",
+          waiting: "Not picked yet",
+          tieWord: "Tie",
+          leadWord: "Leading",
+          editDay: "Change picks →",
+          prevDay: "← Previous",
+          nextDay: "Next:",
+          finishSummary: "View Summary →",
+          summaryHeading: "Family Decisions Summary",
+          summarySub: "Every route and daily meal preference for March 1–9, 2027 collected in one view.",
+          refresh: "Refresh",
+          syncLoading: "Loading...",
+          syncSaving: "Saving...",
+          syncSaved: "Saved",
+          syncError: "Sync issue, tap Refresh"
+        }
+      };
+
+      const defaultState = {
+        lang: "id",
+        largeText: false,
+        activeVoter: "mom",
+        activeView: "daily",
+        dayFilter: "all",
+        votes: {}
+      };
+
+      let state = loadState();
+      let syncState = ""; // "", "loading", "saving", "saved", "error"
+      let writeQueue = Promise.resolve();
+      let pendingWrites = 0;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            lang: parsed.lang === "en" ? "en" : "id",
+            largeText: Boolean(parsed.largeText),
+            activeVoter: VOTERS.some((v) => v.key === parsed.activeVoter) ? parsed.activeVoter : "mom",
+            activeView: parsed.activeView === "summary" ? "summary" : "daily",
+            dayFilter: typeof parsed.dayFilter === "string" ? parsed.dayFilter : "all",
+            votes: parsed.votes && typeof parsed.votes === "object" ? parsed.votes : {}
+          };
+        } catch {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      function t(obj) {
+        if (!obj) return "";
+        return typeof obj === "string" ? obj : obj[state.lang] || obj.id || obj.en || "";
+      }
+
+      function copy(key) {
+        return UI_COPY[state.lang][key];
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function hasVoted(optId, voterKey) {
+        return Boolean(state.votes[optId] && state.votes[optId][voterKey]);
+      }
+
+      function countVotes(optId) {
+        const rec = state.votes[optId];
+        if (!rec) return 0;
+        return VOTERS.reduce((acc, v) => acc + (rec[v.key] ? 1 : 0), 0);
+      }
+
+      function getPollStats(poll) {
+        let max = 0;
+        let leaders = [];
+        poll.options.forEach((opt) => {
+          const c = countVotes(opt.id);
+          if (c > max) {
+            max = c;
+            leaders = [opt];
+          } else if (c > 0 && c === max) {
+            leaders.push(opt);
+          }
+        });
+        return { max, leaders };
+      }
+
+      async function loadVotesFromSheet() {
+        if (!APPS_SCRIPT_URL) return;
+        try {
+          syncState = "loading";
+          renderHeader();
+          const url = `${APPS_SCRIPT_URL}?key=${encodeURIComponent(SHEET_PASSKEY)}&t=${Date.now()}`;
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const payload = await resp.json();
+          if (!payload || !payload.ok || !payload.rows) {
+            throw new Error(payload && payload.error ? payload.error : "bad_payload");
+          }
+          DATA.polls.forEach((poll) => {
+            poll.options.forEach((opt) => {
+              const key = `${opt.tab}!${opt.row}`;
+              if (Array.isArray(payload.rows[key])) {
+                const arr = payload.rows[key];
+                state.votes[opt.id] = {
+                  me: Boolean(arr[0]),
+                  mom: Boolean(arr[1]),
+                  dad: Boolean(arr[2])
+                };
+              }
+            });
+          });
+          saveState();
+          syncState = "saved";
+          renderAll();
+        } catch {
+          syncState = "error";
+          renderHeader();
+        }
+      }
+
+      function enqueueVoteSync(opt, voterObj, checked) {
+        if (!APPS_SCRIPT_URL) return;
+        pendingWrites += 1;
+        syncState = "saving";
+        renderHeader();
+
+        writeQueue = writeQueue.then(async () => {
+          try {
+            const resp = await fetch(APPS_SCRIPT_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                key: SHEET_PASSKEY,
+                tab: opt.tab,
+                row: opt.row,
+                voterIndex: voterObj.sheetColIndex,
+                checked: checked
+              })
+            });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            const payload = await resp.json();
+            if (!payload || !payload.ok) throw new Error("write_rejected");
+          } catch {
+            syncState = "error";
+            renderHeader();
+            return;
+          } finally {
+            pendingWrites = Math.max(0, pendingWrites - 1);
+          }
+          if (pendingWrites === 0 && syncState !== "error") {
+            syncState = "saved";
+            renderHeader();
+          }
+        });
+      }
+
+      function toggleVote(optId) {
+        const vk = state.activeVoter;
+        if (!state.votes[optId]) state.votes[optId] = {};
+        const nextVal = !Boolean(state.votes[optId][vk]);
+        state.votes[optId][vk] = nextVal;
+        saveState();
+
+        let targetOpt = null;
+        for (const p of DATA.polls) {
+          const found = p.options.find((o) => o.id === optId);
+          if (found) {
+            targetOpt = found;
+            break;
+          }
+        }
+        const voterObj = VOTERS.find((v) => v.key === vk);
+        renderAll();
+        if (targetOpt && voterObj) {
+          enqueueVoteSync(targetOpt, voterObj, nextVal);
+        }
+      }
+
+      const ICON_ARROW_NE = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" class="icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>`;
+      const ICON_CIRCLE = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/></svg>`;
+      const ICON_CHECK = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+
+      function renderFallbackPhoto(areaLabel, kind) {
+        const lineArt =
+          kind === "food"
+            ? `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M4 11h16M5 11a7 7 0 0014 0M9 19.5h6M12 18v1.5M8.5 5.5c0 1 .75 1.5.75 2.5M12 4.5c0 1 .75 1.5.75 2.5M15.5 5.5c0 1 .75 1.5.75 2.5"/></svg>`
+            : `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18.5L9.5 7l4 6.5L16.5 9l4.5 9.5H3z"/></svg>`;
+        return `<div class="thumb-fallback">${lineArt}<span>${esc(areaLabel)}</span></div>`;
+      }
+
+      window.__onPhotoError = function (imgEl, areaLabel, kind) {
+        if (!imgEl || !imgEl.parentElement) return;
+        imgEl.parentElement.innerHTML = renderFallbackPhoto(areaLabel, kind);
+      };
+
+      function renderHeader() {
+        const shell = document.getElementById("app-shell");
+        shell.classList.toggle("large-ui", state.largeText);
+
+        document.documentElement.lang = state.lang;
+        document.getElementById("hdr-kicker").textContent = copy("kicker");
+        document.getElementById("font-label").textContent = copy("fontLabel");
+        document.getElementById("hdr-title").textContent = copy("title");
+        document.getElementById("hdr-lead").textContent = copy("lead");
+        document.getElementById("who-label").textContent = copy("who");
+
+        document.getElementById("lang-id-btn").classList.toggle("is-active", state.lang === "id");
+        document.getElementById("lang-en-btn").classList.toggle("is-active", state.lang === "en");
+        document.getElementById("font-normal-btn").classList.toggle("is-active", !state.largeText);
+        document.getElementById("font-large-btn").classList.toggle("is-active", state.largeText);
+
+        VOTERS.forEach((v) => {
+          const btn = document.getElementById(`voter-btn-${v.key}`);
+          if (!btn) return;
+          btn.textContent = t(v.name);
+          btn.classList.toggle("is-active", state.activeVoter === v.key);
+          btn.setAttribute("aria-selected", String(state.activeVoter === v.key));
+        });
+
+        const syncCluster = document.getElementById("sync-cluster");
+        const syncEl = document.getElementById("sync-status");
+        const refreshBtn = document.getElementById("refresh-btn");
+        refreshBtn.textContent = copy("refresh");
+
+        if (APPS_SCRIPT_URL) {
+          syncCluster.classList.remove("is-hidden");
+          syncEl.className = "sync-status";
+          if (syncState === "loading") {
+            syncEl.textContent = copy("syncLoading");
+          } else if (syncState === "saving") {
+            syncEl.textContent = copy("syncSaving");
+          } else if (syncState === "saved") {
+            syncEl.textContent = copy("syncSaved");
+            syncEl.classList.add("is-ok");
+          } else if (syncState === "error") {
+            syncEl.textContent = copy("syncError");
+            syncEl.classList.add("is-warn");
+          } else {
+            syncEl.textContent = "";
+          }
+        } else {
+          syncCluster.classList.add("is-hidden");
+        }
+
+        const totalDone = DATA.polls.filter((p) => getPollStats(p).max > 0).length;
+        const dailyBtn = document.getElementById("view-daily-btn");
+        const sumBtn = document.getElementById("view-summary-btn");
+        dailyBtn.textContent = copy("viewDaily");
+        sumBtn.textContent = copy("viewSummary")(totalDone, DATA.polls.length);
+        dailyBtn.classList.toggle("is-active", state.activeView === "daily");
+        sumBtn.classList.toggle("is-active", state.activeView === "summary");
+      }
+
+      function renderDayFilterBar() {
+        const bar = document.getElementById("day-filter-bar");
+        if (state.activeView !== "daily") {
+          bar.classList.add("is-hidden");
+          bar.innerHTML = "";
+          return;
+        }
+        bar.classList.remove("is-hidden");
+
+        const chips = [{ id: "all", label: copy("allDays") }].concat(
+          DATA.days.map((d) => ({ id: d.id, label: t(d.chip) }))
+        );
+
+        bar.innerHTML = chips
+          .map((c) => {
+            const active = state.dayFilter === c.id ? " is-active" : "";
+            return `<button type="button" data-day-filter="${esc(c.id)}" class="day-chip${active}">${esc(c.label)}</button>`;
+          })
+          .join("");
+      }
+
+      function renderOptionRow(poll, opt) {
+        const activeVoterObj = VOTERS.find((v) => v.key === state.activeVoter) || VOTERS[0];
+        const pickedByActive = hasVoted(opt.id, activeVoterObj.key);
+        const pickedNames = VOTERS.filter((v) => hasVoted(opt.id, v.key)).map((v) => t(v.name));
+        const areaText = t(opt.area);
+        const styleText = t(opt.style);
+        const kickerText = areaText && styleText ? `${areaText} · ${styleText}` : (areaText || styleText);
+
+        const tallyLine =
+          pickedNames.length > 0
+            ? `<p class="tally-line">${esc(copy("pickedPrefix"))} <strong>${esc(pickedNames.join(", "))}</strong></p>`
+            : "";
+
+        return `
+          <article class="ballot-row${pickedByActive ? " is-picked" : ""}">
+            <div class="thumb-wrap">
+              <img
+                src="${esc(opt.photo)}"
+                alt="${esc(t(opt.name))}"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="window.__onPhotoError(this, '${esc(areaText)}', '${esc(poll.kind)}')"
+              />
+            </div>
+
+            <div class="row-body">
+              <p class="row-kicker">${esc(kickerText)}</p>
+              <h4 class="row-title">${esc(t(opt.name))}</h4>
+              <p class="row-desc">${esc(t(opt.desc))}</p>
+              <div class="row-links">
+                <a class="ext-link" href="${esc(opt.mapUrl)}" target="_blank" rel="noopener noreferrer">
+                  <span>${esc(copy("mapLink"))}</span>${ICON_ARROW_NE}
+                </a>
+                <a class="ext-link" href="${esc(opt.infoUrl)}" target="_blank" rel="noopener noreferrer">
+                  <span>${esc(copy("photoLink"))}</span>${ICON_ARROW_NE}
+                </a>
+              </div>
+            </div>
+
+            <div class="row-action">
+              <button type="button" data-toggle-opt="${esc(opt.id)}" class="vote-btn${pickedByActive ? " is-picked" : ""}">
+                ${
+                  pickedByActive
+                    ? `${ICON_CHECK}<span>${esc(copy("chosenBy"))} ${esc(t(activeVoterObj.name))}</span>`
+                    : `${ICON_CIRCLE}<span>${esc(copy("chooseFor"))} ${esc(t(activeVoterObj.name))}</span>`
+                }
+              </button>
+              ${tallyLine}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderDailyView() {
+        const visibleDays =
+          state.dayFilter === "all"
+            ? DATA.days
+            : DATA.days.filter((d) => d.id === state.dayFilter);
+
+        return visibleDays
+          .map((dayObj) => {
+            const dayPolls = DATA.polls.filter((p) => p.dayId === dayObj.id);
+            const routeStatusText = dayObj.fixed ? copy("fixedRoute") : copy("flexRoute");
+
+            const fujiNote =
+              dayObj.id === "d5"
+                ? `<button type="button" data-day-filter="trip_style" class="inline-jump-link">${esc(copy("fujiLinkNote"))}</button>`
+                : "";
+
+            const pollsHtml = dayPolls
+              .map((poll) => {
+                const subNote = poll.note ? `<p class="poll-note">${esc(t(poll.note))}</p>` : "";
+                return `
+                  <div>
+                    <div class="poll-head">
+                      <div>
+                        <h3 class="poll-title">${esc(t(poll.title))}</h3>
+                        ${subNote}
+                      </div>
+                      <span class="poll-hint">${esc(copy("pickAllHint"))}</span>
+                    </div>
+                    <div class="ballot-list">
+                      ${poll.options.map((opt) => renderOptionRow(poll, opt)).join("")}
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+
+            let pagerHtml = "";
+            if (state.dayFilter !== "all") {
+              const idx = DATA.days.findIndex((d) => d.id === dayObj.id);
+              const prevDay = idx > 0 ? DATA.days[idx - 1] : null;
+              const nextDay = idx >= 0 && idx < DATA.days.length - 1 ? DATA.days[idx + 1] : null;
+              pagerHtml = `
+                <div class="day-pager">
+                  ${
+                    prevDay
+                      ? `<button type="button" data-day-filter="${esc(prevDay.id)}" class="pager-btn">${esc(copy("prevDay"))} (${esc(t(prevDay.chip))})</button>`
+                      : `<span></span>`
+                  }
+                  ${
+                    nextDay
+                      ? `<button type="button" data-day-filter="${esc(nextDay.id)}" class="pager-btn is-primary">${esc(copy("nextDay"))} ${esc(t(nextDay.chip))} →</button>`
+                      : `<button type="button" data-open-summary="1" class="pager-btn is-primary">${esc(copy("finishSummary"))}</button>`
+                  }
+                </div>
+              `;
+            }
+
+            return `
+              <section class="day-chapter">
+                <div class="chapter-intro">
+                  <div>
+                    <p class="chapter-date">${esc(t(dayObj.day))}</p>
+                    <p class="chapter-status">${esc(routeStatusText)}</p>
+                  </div>
+                  <div>
+                    <h2 class="chapter-dest">${esc(t(dayObj.dest))}</h2>
+                    <p class="chapter-plan">${esc(t(dayObj.plan))}</p>
+                    ${fujiNote}
+                  </div>
+                </div>
+                <div class="poll-stack">
+                  ${pollsHtml}
+                </div>
+                ${pagerHtml}
+              </section>
+            `;
+          })
+          .join("");
+      }
+
+      function renderSummaryView() {
+        const rowsHtml = DATA.polls
+          .map((poll) => {
+            const stats = getPollStats(poll);
+            const dayObj = DATA.days.find((d) => d.id === poll.dayId);
+
+            let statusHtml = `<span class="status-text">${esc(copy("waiting"))}</span>`;
+            let leaderHtml = `<div class="summary-leader" style="color: var(--ink-muted);">—</div>`;
+
+            if (stats.max > 0) {
+              const isTie = stats.leaders.length > 1;
+              statusHtml = `<span class="status-text ${isTie ? "is-tie" : "is-lead"}">${esc(isTie ? copy("tieWord") : copy("leadWord"))}</span>`;
+              leaderHtml = stats.leaders
+                .map((opt) => {
+                  const who = VOTERS.filter((v) => hasVoted(opt.id, v.key)).map((v) => t(v.name)).join(", ");
+                  return `<div class="summary-leader"><span class="leader-name">${esc(t(opt.name))}</span> <span class="leader-who">(${esc(who)})</span></div>`;
+                })
+                .join("");
+            }
+
+            return `
+              <div class="summary-row">
+                <div class="summary-left">
+                  <div class="summary-day">${esc(dayObj ? t(dayObj.day) : "")}</div>
+                  <div class="summary-poll">${esc(t(poll.title))}</div>
+                </div>
+                <div class="summary-mid">${leaderHtml}</div>
+                <div class="summary-right">
+                  ${statusHtml}
+                  <button type="button" data-jump-day="${esc(poll.dayId)}" class="edit-link">${esc(copy("editDay"))}</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <section class="summary-section">
+            <div class="summary-head">
+              <h2 class="chapter-dest">${esc(copy("summaryHeading"))}</h2>
+              <p class="chapter-plan">${esc(copy("summarySub"))}</p>
+            </div>
+            <div class="ballot-list">${rowsHtml}</div>
+          </section>
+        `;
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderDayFilterBar();
+        const container = document.getElementById("main-content");
+        container.innerHTML = state.activeView === "summary" ? renderSummaryView() : renderDailyView();
+      }
+
+      document.getElementById("lang-id-btn").addEventListener("click", () => {
+        state.lang = "id";
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("lang-en-btn").addEventListener("click", () => {
+        state.lang = "en";
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("font-normal-btn").addEventListener("click", () => {
+        state.largeText = false;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("font-large-btn").addEventListener("click", () => {
+        state.largeText = true;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("voter-buttons").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-voter]");
+        if (!btn) return;
+        state.activeVoter = btn.getAttribute("data-voter");
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("view-daily-btn").addEventListener("click", () => {
+        state.activeView = "daily";
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("view-summary-btn").addEventListener("click", () => {
+        state.activeView = "summary";
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("refresh-btn").addEventListener("click", () => {
+        loadVotesFromSheet();
+      });
+
+      document.getElementById("day-filter-bar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-day-filter]");
+        if (!btn) return;
+        state.dayFilter = btn.getAttribute("data-day-filter");
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("main-content").addEventListener("click", (e) => {
+        const voteBtn = e.target.closest("[data-toggle-opt]");
+        if (voteBtn) {
+          toggleVote(voteBtn.getAttribute("data-toggle-opt"));
+          return;
+        }
+
+        const dayJumpBtn = e.target.closest("[data-day-filter]");
+        if (dayJumpBtn) {
+          state.dayFilter = dayJumpBtn.getAttribute("data-day-filter");
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        const openSumBtn = e.target.closest("[data-open-summary]");
+        if (openSumBtn) {
+          state.activeView = "summary";
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        const sumJumpBtn = e.target.closest("[data-jump-day]");
+        if (sumJumpBtn) {
+          state.activeView = "daily";
+          state.dayFilter = sumJumpBtn.getAttribute("data-jump-day");
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && APPS_SCRIPT_URL && pendingWrites === 0) {
+          loadVotesFromSheet();
+        }
+      });
+
+      renderAll();
+      loadVotesFromSheet();
+    })();
+  </script>
+</body>
+</html>
