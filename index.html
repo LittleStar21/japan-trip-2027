@@ -783,6 +783,142 @@
       display: inline-block;
       flex-shrink: 0;
     }
+
+    /* Per-Person Suggestion Text Box Section */
+    .notes-section {
+      margin-top: 12px;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+    }
+
+    .notes-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .notes-card {
+        padding: 24px;
+      }
+    }
+
+    .notes-field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 112px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .notes-textarea::placeholder {
+      color: #8c877e;
+    }
+
+    .notes-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .notes-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .notes-save-btn {
+      min-height: 44px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .notes-save-btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .notes-feedback {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .notes-feedback.is-ok { color: var(--ok); font-weight: 600; }
+    .notes-feedback.is-warn { color: var(--warn); font-weight: 600; }
+
+    .family-notes-list {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .family-note-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .family-note-item {
+        grid-template-columns: 96px 1fr;
+        gap: 14px;
+      }
+    }
+
+    .family-note-who {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .family-note-text {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .family-note-text.is-empty {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .large-ui .notes-field-label { font-size: 16.5px; }
+    .large-ui .notes-textarea { font-size: 17.5px; line-height: 1.65; }
+    .large-ui .notes-save-btn { font-size: 16px; min-height: 50px; }
+    .large-ui .family-note-who { font-size: 15.5px; }
+    .large-ui .family-note-text { font-size: 17px; }
   </style>
 </head>
 <body>
@@ -844,11 +980,44 @@
 
     <!-- Main Dynamic Content -->
     <main id="main-content"></main>
+
+    <!-- Per-Person Notes & Suggestions Section -->
+    <section id="notes-section" class="notes-section" aria-labelledby="notes-heading">
+      <div>
+        <h2 id="notes-heading" class="chapter-dest">Catatan &amp; Saran Tambahan</h2>
+        <p id="notes-sub" class="chapter-plan">
+          Ada tempat lain yang ingin dikunjungi, makanan kesukaan, pantangan makanan, atau masukan lainnya? Tulis catatan masing-masing di bawah ini.
+        </p>
+      </div>
+
+      <div class="notes-card">
+        <form id="notes-form">
+          <label id="notes-field-label" for="suggestion-input" class="notes-field-label">
+            Catatan untuk Ibu
+          </label>
+          <textarea
+            id="suggestion-input"
+            class="notes-textarea"
+            rows="4"
+            maxlength="1500"
+            placeholder="Contoh: Ingin mampir ke toko teh hijau, tidak makan daging babi, atau ingin waktu istirahat lebih santai di siang hari..."
+          ></textarea>
+          <div class="notes-actions">
+            <button type="submit" id="notes-save-btn" class="notes-save-btn">
+              Simpan catatan Ibu
+            </button>
+            <span id="notes-feedback" class="notes-feedback" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div id="family-notes-list" class="family-notes-list"></div>
+      </div>
+    </section>
   </div>
 
   <script>
     (function () {
-      // Connected Google Apps Script Web App URL (syncs votes live to Google Sheet without Gmail login)
+      // Connected Google Apps Script Web App URL (syncs votes & notes live to Google Sheet without Gmail login)
       const CONFIGURED_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDPB8kEDHBWK8dgbErc_NGLehofHvWdXY6b-hM_ACqOZHnyYbIdHHerLsGhmdR3TiV/exec";
       const SHEET_PASSKEY = "japan2027";
       const STORAGE_KEY = "japan_2027_family_vote_live_v1";
@@ -897,7 +1066,16 @@
           syncLoading: "Memuat pilihan...",
           syncSaving: "Menyimpan...",
           syncSaved: "Tersimpan",
-          syncError: "Gagal sinkron, coba lagi"
+          syncError: "Gagal sinkron, coba lagi",
+          notesHeading: "Catatan & Saran Tambahan",
+          notesSub: "Ada tempat lain yang ingin dikunjungi, makanan kesukaan, pantangan makanan, atau masukan lainnya? Tulis catatan masing-masing di bawah ini.",
+          notesLabel: (name) => `Catatan untuk ${name}`,
+          notesPlaceholder: "Contoh: Ingin mampir ke toko teh hijau, tidak makan daging babi, atau ingin waktu istirahat lebih santai di siang hari...",
+          notesSaveBtn: (name) => `Simpan catatan ${name}`,
+          notesSaving: "Menyimpan catatan...",
+          notesSaved: "Catatan tersimpan",
+          notesSavedLocal: "Tersimpan di perangkat ini",
+          notesEmpty: "Belum ada catatan"
         },
         en: {
           kicker: "March 1 – 9, 2027 · Tokyo, Mt. Fuji & GALA Yuzawa",
@@ -930,7 +1108,16 @@
           syncLoading: "Loading...",
           syncSaving: "Saving...",
           syncSaved: "Saved",
-          syncError: "Sync issue, tap Refresh"
+          syncError: "Sync issue, tap Refresh",
+          notesHeading: "Notes & Additional Suggestions",
+          notesSub: "Any other places you'd love to visit, favorite dishes, food restrictions, or requests? Leave your personal note below.",
+          notesLabel: (name) => `Note for ${name}`,
+          notesPlaceholder: "Example: Would love to visit a matcha tea shop, no pork, or prefer a slower afternoon pace...",
+          notesSaveBtn: (name) => `Save ${name}'s note`,
+          notesSaving: "Saving note...",
+          notesSaved: "Note saved",
+          notesSavedLocal: "Saved on this device",
+          notesEmpty: "No note yet"
         }
       };
 
@@ -940,11 +1127,14 @@
         activeVoter: "mom",
         activeView: "daily",
         dayFilter: "all",
-        votes: {}
+        votes: {},
+        notes: { mom: "", dad: "", me: "" }
       };
 
       let state = loadState();
       let syncState = ""; // "", "loading", "saving", "saved", "error"
+      let noteFeedbackState = ""; // "", "saving", "saved", "local"
+      let noteDraftDirty = false;
       let writeQueue = Promise.resolve();
       let pendingWrites = 0;
 
@@ -953,13 +1143,19 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return structuredClone(defaultState);
           const parsed = JSON.parse(raw);
+          const n = parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {};
           return {
             lang: parsed.lang === "en" ? "en" : "id",
             largeText: Boolean(parsed.largeText),
             activeVoter: VOTERS.some((v) => v.key === parsed.activeVoter) ? parsed.activeVoter : "mom",
             activeView: parsed.activeView === "summary" ? "summary" : "daily",
             dayFilter: typeof parsed.dayFilter === "string" ? parsed.dayFilter : "all",
-            votes: parsed.votes && typeof parsed.votes === "object" ? parsed.votes : {}
+            votes: parsed.votes && typeof parsed.votes === "object" ? parsed.votes : {},
+            notes: {
+              mom: typeof n.mom === "string" ? n.mom : "",
+              dad: typeof n.dad === "string" ? n.dad : "",
+              me: typeof n.me === "string" ? n.me : ""
+            }
           };
         } catch {
           return structuredClone(defaultState);
@@ -1042,6 +1238,15 @@
               }
             });
           });
+          if (payload.notes && typeof payload.notes === "object") {
+            VOTERS.forEach((v) => {
+              if (typeof payload.notes[v.key] === "string") {
+                if (!(noteDraftDirty && state.activeVoter === v.key)) {
+                  state.notes[v.key] = payload.notes[v.key];
+                }
+              }
+            });
+          }
           saveState();
           syncState = "saved";
           renderAll();
@@ -1084,6 +1289,53 @@
             syncState = "saved";
             renderHeader();
           }
+        });
+      }
+
+      function enqueueNoteSync(voterKey, text) {
+        if (!APPS_SCRIPT_URL) {
+          noteFeedbackState = "local";
+          renderNotesSection(false);
+          return;
+        }
+        pendingWrites += 1;
+        syncState = "saving";
+        noteFeedbackState = "saving";
+        renderHeader();
+        renderNotesSection(false);
+
+        writeQueue = writeQueue.then(async () => {
+          let synced = false;
+          try {
+            const resp = await fetch(APPS_SCRIPT_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                key: SHEET_PASSKEY,
+                action: "note",
+                voterKey: voterKey,
+                text: text
+              })
+            });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            const payload = await resp.json();
+            if (payload && payload.ok) {
+              synced = true;
+            }
+          } catch {
+            synced = false;
+          } finally {
+            pendingWrites = Math.max(0, pendingWrites - 1);
+          }
+          if (synced) {
+            noteFeedbackState = "saved";
+            if (pendingWrites === 0) syncState = "saved";
+          } else {
+            noteFeedbackState = "local";
+            if (pendingWrites === 0) syncState = "saved";
+          }
+          renderHeader();
+          renderNotesSection(false);
         });
       }
 
@@ -1385,55 +1637,121 @@
         `;
       }
 
-      function renderAll() {
+      function renderNotesSection(syncInputValue) {
+        const activeVoterObj = VOTERS.find((v) => v.key === state.activeVoter) || VOTERS[0];
+        const voterName = t(activeVoterObj.name);
+
+        document.getElementById("notes-heading").textContent = copy("notesHeading");
+        document.getElementById("notes-sub").textContent = copy("notesSub");
+        document.getElementById("notes-field-label").textContent = copy("notesLabel")(voterName);
+        document.getElementById("notes-save-btn").textContent = copy("notesSaveBtn")(voterName);
+
+        const textarea = document.getElementById("suggestion-input");
+        textarea.placeholder = copy("notesPlaceholder");
+        if (syncInputValue) {
+          textarea.value = state.notes[activeVoterObj.key] || "";
+        }
+
+        const fb = document.getElementById("notes-feedback");
+        fb.className = "notes-feedback";
+        if (noteFeedbackState === "saving") {
+          fb.textContent = copy("notesSaving");
+        } else if (noteFeedbackState === "saved") {
+          fb.textContent = copy("notesSaved");
+          fb.classList.add("is-ok");
+        } else if (noteFeedbackState === "local") {
+          fb.textContent = copy("notesSavedLocal");
+          fb.classList.add("is-warn");
+        } else {
+          fb.textContent = "";
+        }
+
+        const listEl = document.getElementById("family-notes-list");
+        listEl.innerHTML = VOTERS.map((v) => {
+          const val = (state.notes[v.key] || "").trim();
+          const textHtml = val
+            ? `<p class="family-note-text">${esc(val)}</p>`
+            : `<p class="family-note-text is-empty">${esc(copy("notesEmpty"))}</p>`;
+          return `
+            <div class="family-note-item">
+              <div class="family-note-who">${esc(t(v.name))}</div>
+              ${textHtml}
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderAll(syncNotesInput) {
         renderHeader();
         renderDayFilterBar();
         const container = document.getElementById("main-content");
         container.innerHTML = state.activeView === "summary" ? renderSummaryView() : renderDailyView();
+        renderNotesSection(syncNotesInput !== false && !noteDraftDirty);
       }
 
       document.getElementById("lang-id-btn").addEventListener("click", () => {
         state.lang = "id";
         saveState();
-        renderAll();
+        renderAll(false);
       });
 
       document.getElementById("lang-en-btn").addEventListener("click", () => {
         state.lang = "en";
         saveState();
-        renderAll();
+        renderAll(false);
       });
 
       document.getElementById("font-normal-btn").addEventListener("click", () => {
         state.largeText = false;
         saveState();
-        renderAll();
+        renderAll(false);
       });
 
       document.getElementById("font-large-btn").addEventListener("click", () => {
         state.largeText = true;
         saveState();
-        renderAll();
+        renderAll(false);
       });
 
       document.getElementById("voter-buttons").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-voter]");
         if (!btn) return;
         state.activeVoter = btn.getAttribute("data-voter");
+        noteDraftDirty = false;
+        noteFeedbackState = "";
         saveState();
-        renderAll();
+        renderAll(true);
+      });
+
+      document.getElementById("suggestion-input").addEventListener("input", () => {
+        noteDraftDirty = true;
+        noteFeedbackState = "";
+        const fb = document.getElementById("notes-feedback");
+        if (fb) fb.textContent = "";
+      });
+
+      document.getElementById("notes-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const textarea = document.getElementById("suggestion-input");
+        const text = (textarea.value || "").trim();
+        const vk = state.activeVoter;
+        state.notes[vk] = text;
+        noteDraftDirty = false;
+        saveState();
+        renderNotesSection(true);
+        enqueueNoteSync(vk, text);
       });
 
       document.getElementById("view-daily-btn").addEventListener("click", () => {
         state.activeView = "daily";
         saveState();
-        renderAll();
+        renderAll(false);
       });
 
       document.getElementById("view-summary-btn").addEventListener("click", () => {
         state.activeView = "summary";
         saveState();
-        renderAll();
+        renderAll(false);
       });
 
       document.getElementById("refresh-btn").addEventListener("click", () => {
@@ -1445,7 +1763,7 @@
         if (!btn) return;
         state.dayFilter = btn.getAttribute("data-day-filter");
         saveState();
-        renderAll();
+        renderAll(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
@@ -1460,7 +1778,7 @@
         if (dayJumpBtn) {
           state.dayFilter = dayJumpBtn.getAttribute("data-day-filter");
           saveState();
-          renderAll();
+          renderAll(false);
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
@@ -1469,7 +1787,7 @@
         if (openSumBtn) {
           state.activeView = "summary";
           saveState();
-          renderAll();
+          renderAll(false);
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
@@ -1479,7 +1797,7 @@
           state.activeView = "daily";
           state.dayFilter = sumJumpBtn.getAttribute("data-jump-day");
           saveState();
-          renderAll();
+          renderAll(false);
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
       });
@@ -1490,7 +1808,7 @@
         }
       });
 
-      renderAll();
+      renderAll(true);
       loadVotesFromSheet();
     })();
   </script>

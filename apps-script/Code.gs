@@ -1,14 +1,12 @@
 /**
- * Google Apps Script Web App connector for:
- * Japan Family Trip Voting Board (Mar 1–9, 2027)
+ * Google Apps Script Web App connector (v2 — Votes + Family Notes)
+ * for: Japan Family Trip Voting Board (Mar 1–9, 2027)
  *
- * Setup (one-time, ~1 minute):
+ * To update an existing deployment (keeps the EXACT same /exec URL!):
  * 1. Open your Google Sheet -> Extensions -> Apps Script.
- * 2. Delete any placeholder code and paste this entire file.
- * 3. Click Save, then Deploy -> New deployment -> Web app:
- *    - Execute as: Me
- *    - Who has access: Anyone
- * 4. Authorize once and copy the Web App URL (ends with /exec).
+ * 2. Replace everything with this file and click Save.
+ * 3. Click Deploy -> Manage deployments -> Edit (pencil icon)
+ *    -> Version: "New version" -> Deploy.
  */
 
 var PASSKEY = "japan2027";
@@ -35,6 +33,14 @@ var ALLOWED_ROWS = {
 // Columns G, H, I, J (1-indexed: 7=Saya/Me, 8=Ibu/Mom, 9=Ayah/Dad, 10=Kel. 4)
 var FIRST_VOTE_COL = 7;
 var NUM_VOTER_COLS = 4;
+
+// Per-person suggestion rows on Overview_Results (Column B)
+var NOTES_SHEET = "Overview_Results";
+var NOTE_ROWS = {
+  "mom": 42,
+  "dad": 43,
+  "me": 44
+};
 
 function jsonOutput_(obj) {
   return ContentService
@@ -80,6 +86,29 @@ function readAllVotes_() {
   return rows;
 }
 
+function readAllNotes_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(NOTES_SHEET);
+  if (!sheet) return { mom: "", dad: "", me: "" };
+
+  var vals = sheet.getRange(42, 2, 3, 1).getValues();
+  return {
+    mom: String(vals[0][0] || ""),
+    dad: String(vals[1][0] || ""),
+    me: String(vals[2][0] || "")
+  };
+}
+
+function sanitizeNoteText_(raw) {
+  var text = String(raw || "").trim();
+  if (text.length > 1500) text = text.substring(0, 1500);
+  // Prevent accidental spreadsheet formula evaluation if someone starts a note with "=" or "+"
+  if (text && /^[=+\-@]/.test(text)) {
+    text = "'" + text;
+  }
+  return text;
+}
+
 function doGet(e) {
   try {
     var key = (e && e.parameter && e.parameter.key) ? String(e.parameter.key) : "";
@@ -89,7 +118,8 @@ function doGet(e) {
     return jsonOutput_({
       ok: true,
       updatedAt: new Date().toISOString(),
-      rows: readAllVotes_()
+      rows: readAllVotes_(),
+      notes: readAllNotes_()
     });
   } catch (err) {
     return jsonOutput_({ ok: false, error: String(err) });
@@ -108,6 +138,32 @@ function doPost(e) {
       return jsonOutput_({ ok: false, error: "unauthorized" });
     }
 
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // Branch 1: Save a family member's text suggestion / note
+    if (payload.action === "note") {
+      var voterKey = String(payload.voterKey || "");
+      var noteRow = NOTE_ROWS[voterKey];
+      if (!noteRow) {
+        return jsonOutput_({ ok: false, error: "invalid_voter_key" });
+      }
+      var ovSheet = ss.getSheetByName(NOTES_SHEET);
+      if (!ovSheet) {
+        return jsonOutput_({ ok: false, error: "notes_sheet_not_found" });
+      }
+      var cleanText = sanitizeNoteText_(payload.text);
+      ovSheet.getRange(noteRow, 2).setValue(cleanText);
+      SpreadsheetApp.flush();
+      return jsonOutput_({
+        ok: true,
+        action: "note",
+        voterKey: voterKey,
+        text: cleanText,
+        updatedAt: new Date().toISOString()
+      });
+    }
+
+    // Branch 2: Toggle a vote checkbox on 1_Activities_Vote or 2_Restaurants_Vote
     var tab = String(payload.tab || "");
     var row = Number(payload.row);
     var voterIndex = Number(payload.voterIndex);
@@ -121,7 +177,6 @@ function doPost(e) {
       return jsonOutput_({ ok: false, error: "invalid_voter_index" });
     }
 
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss.getSheetByName(tab);
     if (!sheet) {
       return jsonOutput_({ ok: false, error: "sheet_not_found" });
