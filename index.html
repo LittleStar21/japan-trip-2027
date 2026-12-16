@@ -1,16 +1,60 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="theme-color-meta" name="theme-color" content="#0f1b16" />
   <title>Rencana Perjalanan Keluarga ke Jepang (1–9 Maret 2027)</title>
   <meta name="description" content="Panduan perjalanan harian dan daftar pilihan aktivitas serta restoran keluarga untuk liburan ke Jepang, 1–9 Maret 2027." />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("japan_2027_family_vote_live_v1");
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.theme === "light") {
+            document.documentElement.setAttribute("data-theme", "light");
+            var meta = document.getElementById("theme-color-meta");
+            if (meta) meta.setAttribute("content", "#faf8f4");
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
+      color-scheme: dark;
+      --bg: #0f1b16;
+      --sticky-bg: rgba(15, 27, 22, 0.94);
+      --surface: #16261f;
+      --surface-picked: #223024;
+      --surface-soft: #1d3028;
+      --input-bg: #0d1713;
+      --placeholder: #8ca095;
+      --ink: #f4f1ea;
+      --ink-muted: #b5c2b9;
+      --line: #2b4036;
+      --line-soft: #21332b;
+      --accent: #e67e35;
+      --accent-hover: #d46e27;
+      --accent-ink: #16100a;
+      --tab-line: #e67e35;
+      --link: #f4b47c;
+      --ok: #74d6a1;
+      --warn: #f0b86e;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
       --bg: #faf8f4;
+      --sticky-bg: rgba(250, 248, 244, 0.96);
       --surface: #ffffff;
       --surface-picked: #f2f6f3;
       --surface-soft: #f2eee6;
+      --input-bg: #faf8f4;
+      --placeholder: #8c877e;
       --ink: #1c1b19;
       --ink-muted: #5d5a53;
       --line: #ded7cb;
@@ -18,11 +62,10 @@
       --accent: #214e3e;
       --accent-hover: #183b2f;
       --accent-ink: #ffffff;
+      --tab-line: #1c1b19;
       --link: #1f4f78;
       --ok: #1f6b48;
       --warn: #9a5b13;
-      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     *, *::before, *::after {
@@ -42,6 +85,7 @@
       font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
     a {
@@ -136,7 +180,7 @@
     .text-toggle.is-active {
       color: var(--ink);
       font-weight: 600;
-      border-bottom-color: var(--ink);
+      border-bottom-color: var(--tab-line);
     }
 
     .size-btn {
@@ -188,12 +232,13 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(250, 248, 244, 0.96);
+      background: var(--sticky-bg);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       padding: 12px 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
     }
 
     .nav-row-primary {
@@ -266,7 +311,7 @@
     .view-tab.is-active {
       color: var(--ink);
       font-weight: 600;
-      border-bottom-color: var(--ink);
+      border-bottom-color: var(--tab-line);
     }
 
     .sync-cluster {
@@ -330,7 +375,7 @@
     .day-chip.is-active {
       color: var(--ink);
       font-weight: 600;
-      border-bottom-color: var(--ink);
+      border-bottom-color: var(--tab-line);
     }
 
     /* Day Chapter Sections */
@@ -819,7 +864,7 @@
       padding: 12px 14px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: var(--bg);
+      background: var(--input-bg);
       color: var(--ink);
       font-family: var(--sans);
       font-size: 15px;
@@ -829,7 +874,7 @@
     }
 
     .notes-textarea::placeholder {
-      color: #8c877e;
+      color: var(--placeholder);
     }
 
     .notes-textarea:focus {
@@ -937,6 +982,14 @@
 
           <span class="sep" aria-hidden="true">|</span>
 
+          <div class="control-group" role="group" aria-label="Tema tampilan">
+            <button type="button" id="theme-dark-btn" class="text-toggle">Gelap</button>
+            <span class="sep" aria-hidden="true">/</span>
+            <button type="button" id="theme-light-btn" class="text-toggle">Terang</button>
+          </div>
+
+          <span class="sep" aria-hidden="true">|</span>
+
           <div class="control-group" role="group" aria-label="Ukuran teks">
             <span id="font-label" style="color: var(--ink-muted);">Ukuran teks:</span>
             <button type="button" id="font-normal-btn" class="size-btn">A</button>
@@ -1037,6 +1090,8 @@
       const UI_COPY = {
         id: {
           kicker: "1 – 9 Maret 2027 · Tokyo, Gunung Fuji & GALA Yuzawa",
+          themeDark: "Gelap",
+          themeLight: "Terang",
           fontLabel: "Ukuran teks:",
           title: "Rencana Perjalanan Keluarga ke Jepang",
           lead: "Pilih tujuan wisata dan tempat makan hangat yang paling disukai untuk setiap hari perjalanan kita — boleh memilih lebih dari satu di tiap bagian.",
@@ -1079,6 +1134,8 @@
         },
         en: {
           kicker: "March 1 – 9, 2027 · Tokyo, Mt. Fuji & GALA Yuzawa",
+          themeDark: "Dark",
+          themeLight: "Light",
           fontLabel: "Text size:",
           title: "Our Family Trip to Japan",
           lead: "Choose the sights and warm meals you would enjoy most for each day of our trip — feel free to pick more than one in any section.",
@@ -1123,6 +1180,7 @@
 
       const defaultState = {
         lang: "id",
+        theme: "dark",
         largeText: false,
         activeVoter: "mom",
         activeView: "daily",
@@ -1146,6 +1204,7 @@
           const n = parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {};
           return {
             lang: parsed.lang === "en" ? "en" : "id",
+            theme: parsed.theme === "light" ? "light" : "dark",
             largeText: Boolean(parsed.largeText),
             activeVoter: VOTERS.some((v) => v.key === parsed.activeVoter) ? parsed.activeVoter : "mom",
             activeView: parsed.activeView === "summary" ? "summary" : "daily",
@@ -1382,12 +1441,28 @@
         const shell = document.getElementById("app-shell");
         shell.classList.toggle("large-ui", state.largeText);
 
+        const isLight = state.theme === "light";
         document.documentElement.lang = state.lang;
+        document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+        const themeMeta = document.getElementById("theme-color-meta");
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isLight ? "#faf8f4" : "#0f1b16");
+        }
+
         document.getElementById("hdr-kicker").textContent = copy("kicker");
         document.getElementById("font-label").textContent = copy("fontLabel");
         document.getElementById("hdr-title").textContent = copy("title");
         document.getElementById("hdr-lead").textContent = copy("lead");
         document.getElementById("who-label").textContent = copy("who");
+
+        const darkBtn = document.getElementById("theme-dark-btn");
+        const lightBtn = document.getElementById("theme-light-btn");
+        darkBtn.textContent = copy("themeDark");
+        lightBtn.textContent = copy("themeLight");
+        darkBtn.classList.toggle("is-active", !isLight);
+        lightBtn.classList.toggle("is-active", isLight);
+        darkBtn.setAttribute("aria-pressed", String(!isLight));
+        lightBtn.setAttribute("aria-pressed", String(isLight));
 
         document.getElementById("lang-id-btn").classList.toggle("is-active", state.lang === "id");
         document.getElementById("lang-en-btn").classList.toggle("is-active", state.lang === "en");
@@ -1699,6 +1774,18 @@
         state.lang = "en";
         saveState();
         renderAll(false);
+      });
+
+      document.getElementById("theme-dark-btn").addEventListener("click", () => {
+        state.theme = "dark";
+        saveState();
+        renderHeader();
+      });
+
+      document.getElementById("theme-light-btn").addEventListener("click", () => {
+        state.theme = "light";
+        saveState();
+        renderHeader();
       });
 
       document.getElementById("font-normal-btn").addEventListener("click", () => {
